@@ -1,0 +1,57 @@
+# Semiconductor Supply-Chain Shock Monitor
+
+When geopolitical news hits the chip supply chain, do chip stocks move beyond the overall market, and does the type of news matter?
+
+**Status: in progress. There are no real results yet.** The event-study maths and the headline rules have been tested only on invented examples. The proposed study rules are in [study-design.md](study-design.md).
+
+## Method in brief
+
+1. Find dated news events from headlines.
+2. Learn how each stock normally moves with the market, using days before the event.
+3. Measure how far the actual return was from that expectation.
+4. Compare the result with randomly chosen dates.
+
+Rules are set on 2020 to 2022 news, locked, and then tested once on later data.
+
+## Progress
+
+- [x] World map of chip sites, with the latest satellite image of each
+- [x] Event-study maths, tested by finding a -5% shock planted in invented prices
+- [x] Daily prices for 2019 to 2022
+- [ ] News headlines for 2019 to 2022 (code written, download not started)
+- [ ] Headline rules checked against about 350 hand-labelled headlines
+- [ ] Rules locked, then tested once on 2023 to 2026
+
+## Set up
+
+Needs Python 3.11. In PowerShell, from this folder:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-lock.txt -e ".[dev]"
+```
+
+## Run
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest                                   # tests
+.\.venv\Scripts\python.exe scripts\demo_planted_shock.py               # maths on invented prices
+.\.venv\Scripts\python.exe scripts\download_prices.py                  # 2019 to 2022 prices
+.\.venv\Scripts\python.exe -m streamlit run src\semiconductor_shock_monitor\dashboard.py
+.\.venv\Scripts\python.exe scripts\download_headlines.py --project YOUR_PROJECT_ID   # size check only
+```
+
+In Git Bash, use `/` instead of `\`.
+
+## Limitations so far
+
+- The map is a hand-made selection with approximate locations.
+- Satellite images are the latest mostly clear ones, not live, and play no part in the study.
+- Keyword rules miss some headlines and mislabel others. Their accuracy has not been measured yet.
+- The eight stocks are large survivors chosen with hindsight, so they do not represent the whole industry.
+- Yahoo Finance prices come through an unofficial free tool and may contain errors.
+- An event study measures reactions. It is not a trading strategy.
+
+## What didn't work
+
+Nothing to report yet. This section will be filled in as the study runs.

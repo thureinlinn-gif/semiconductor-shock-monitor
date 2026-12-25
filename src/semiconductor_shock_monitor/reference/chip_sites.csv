@@ -1,0 +1,18 @@
+company,ticker,site,role,city,country,latitude,longitude
+TSMC,TSM,Fab 12 and headquarters,Chipmaking,Hsinchu,Taiwan,24.770,121.013
+TSMC,TSM,Fab 15,Chipmaking,Taichung,Taiwan,24.212,120.618
+TSMC,TSM,Fab 18,Chipmaking,Tainan,Taiwan,23.116,120.261
+Intel,INTC,Ocotillo campus,Chipmaking,Chandler,United States,33.241,-111.885
+Intel,INTC,Ronler Acres campus,Chipmaking,Hillsboro,United States,45.545,-122.918
+Intel,INTC,Leixlip campus,Chipmaking,Leixlip,Ireland,53.374,-6.521
+Micron,MU,Headquarters and research fab,Chipmaking,Boise,United States,43.527,-116.144
+Micron,MU,Hiroshima plant,Chipmaking,Higashihiroshima,Japan,34.387,132.683
+Micron,MU,Singapore plants,Chipmaking,Singapore,Singapore,1.454,103.793
+Samsung,Not in study,Pyeongtaek campus,Chipmaking,Pyeongtaek,South Korea,37.036,127.060
+SK Hynix,Not in study,Icheon campus,Chipmaking,Icheon,South Korea,37.250,127.482
+SMIC,Not in study,Headquarters and fabs,Chipmaking,Shanghai,China,31.217,121.602
+ASML,ASML,Headquarters and factory,Equipment,Veldhoven,Netherlands,51.403,5.414
+Applied Materials,AMAT,Headquarters,Equipment,Santa Clara,United States,37.373,-121.958
+Lam Research,LRCX,Headquarters,Equipment,Fremont,United States,37.489,-121.957
+NVIDIA,NVDA,Headquarters,Chip design,Santa Clara,United States,37.371,-121.963
+AMD,AMD,Headquarters,Chip design,Santa Clara,United States,37.383,-121.970

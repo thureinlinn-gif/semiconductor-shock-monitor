@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "semiconductor-shock-monitor"
+version = "0.1.0"
+description = "Event study of how chip stocks react to geopolitical news."
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "google-cloud-bigquery==3.47.2", # sends searches to Google BigQuery, where the news is stored
+    "numpy==2.4.6",      # fast maths on lists of numbers
+    "pandas==3.1.2",     # tables with dates
+    "pillow==13.0.0",  # reads pictures, used to measure cloud in satellite images
+    "pydata-google-auth==1.10.0", # opens the Google sign-in page, so no password is ever in our code
+    "streamlit==1.69.0", # turns a Python file into a web page
+    "yfinance==1.9.0",   # downloads free daily prices from Yahoo Finance
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0"] # runs the tests
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+semiconductor_shock_monitor = ["reference/*.csv"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
