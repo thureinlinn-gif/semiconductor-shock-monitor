@@ -15,7 +15,7 @@ CHIP_WORDS = (
 )
 NOT_CHIP_WORDS = (
     "blue chip", "bargaining chip", "chip in", "potato chip*", "chocolate chip*",
-    "fish and chips", "poker", "casino", "macular", "intel official*", "intel report*",
+    "fish and chips", "poker", "casino", "macular", "intel official*", "intel report",
     "intel agenc*",
 )
 PETS = ("dog", "cat", "pet")

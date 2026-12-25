@@ -43,7 +43,7 @@ Rules read English headlines only, ignore capital letters, and match whole words
 Four of the five types must first pass this filter.
 
 - **Counts:** `semiconductor*`, `chip`, `chips`, `chipmaker*`, `chipmaking`, `microchip*`, `DRAM`, `NAND`, `lithography`, `TSMC`, `Taiwan Semiconductor`, `Nvidia`, `ASML`, `AMD`, `Intel`, `Micron`, `Applied Materials`, `Lam Research`, `SMIC`
-- **Rejects:** `blue chip`, `bargaining chip`, `chip in`, `potato chip*`, `chocolate chip*`, `fish and chips`, `poker`, `casino`, `macular` (the other AMD), `intel official*`, `intel report*`, `intel agenc*`, and `microchip*` with `dog`, `cat` or `pet`
+- **Rejects:** `blue chip`, `bargaining chip`, `chip in`, `potato chip*`, `chocolate chip*`, `fish and chips`, `poker`, `casino`, `macular` (the other AMD), `intel official*`, `intel report`, `intel agenc*`, and `microchip*` with `dog`, `cat` or `pet`
 
 ### The five types
 
@@ -162,7 +162,7 @@ Pull tuning-period data first. Test-period data waits until the rules are locked
 
 The headline pull is wider than the rules on purpose. Word lists can then change before the lock without pulling again.
 
-**Cost.** BigQuery’s free tier covers [1 TiB of queries a month](https://cloud.google.com/bigquery/pricing), and its sandbox [needs no credit card](https://docs.cloud.google.com/bigquery/docs/sandbox?hl=el). GDELT’s own example [read 15 GB for 15 days](https://blog.gdeltproject.org/announcing-partitioned-gdelt-bigquery-tables/). At that rate the tuning pull is about 1.2 TB, so it would span two monthly allowances. This is a **Guess**, because the headline column may be larger. A free dry run gives the exact size before anything is spent.
+**Cost.** BigQuery’s free tier covers [1 TiB of queries a month](https://cloud.google.com/bigquery/pricing), and its sandbox [needs no credit card](https://docs.cloud.google.com/bigquery/docs/sandbox?hl=el). GDELT’s own example [read 15 GB for 15 days](https://blog.gdeltproject.org/announcing-partitioned-gdelt-bigquery-tables/). A free dry run on 25 December 2026 measured the tuning pull at about 200 GiB: 21 for 2019, 66 for 2020, 60 for 2021 and 53 for 2022. It fits in one monthly allowance.
 
 Use the `gkg_partitioned` table with a date filter, since the ordinary table is read in full every time. Save results to local files, because sandbox tables expire after 60 days.
 

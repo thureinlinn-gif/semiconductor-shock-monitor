@@ -17,6 +17,7 @@ from semiconductor_shock_monitor.keyword_rules import Label, classify, is_about_
         ("Senate debates CHIPS Act", Label("subsidy or policy")),
         ("New tariffs on semiconductors", Label("tariff")),
         ("Micron raises outlook", Label("demand news")),
+        ("Intel reports strong demand", Label("demand news")),
         ("Nvidia opens an office", None),
         ("Warships seen near Norway", None),
         ("Export controls on wheat", None),
@@ -32,7 +33,7 @@ def test_first_type_in_the_design_order_wins():
 
 @pytest.mark.parametrize(
     "headline",
-    ["Blue chip stocks slip", "Dog found by its microchip", "Intel officials brief Congress"],
+    ["Blue chip stocks slip", "Dog found by its microchip", "Intel officials brief Congress", "Secret intel report leaked"],
 )
 def test_misleading_words_are_not_about_chips(headline):
     assert not is_about_chips(headline)
