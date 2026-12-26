@@ -19,7 +19,7 @@ Rules are set on 2020 to 2022 news, locked, and then tested once on later data.
 - [x] Event-study maths, tested by finding a -5% shock planted in invented prices
 - [x] Daily prices for 2019 to 2022
 - [x] News headlines for 2019 to 2022, about 517,000 of them
-- [ ] Headline rules checked against 350 AI-labelled headlines (four of five types pass so far; my own check of 40 is not done yet)
+- [ ] Headline rules checked against 350 AI-labelled headlines (four of five types meet the 80% target; demand news reached 75% on new headlines; my own check of 5 is not done yet)
 - [ ] Rules locked, then tested once on 2023 to 2026
 
 ## Set up
@@ -50,11 +50,12 @@ In Git Bash, use `/` instead of `\`.
 - The map is a hand-made selection with approximate locations.
 - Satellite images are recent, mostly clear ones, not live. They cannot show how many chips a plant makes, and play no part in the study.
 - GDELT has gaps. The proposed rules leave out 39 trading days, mostly in October and November 2020.
-- Keyword rules miss some headlines and mislabel others. The labels used to measure this came from an AI (Claude), not a person. Demand news is the weakest type, at 35% correct, mostly because of adverts for market reports.
+- Keyword rules miss some headlines and mislabel others. The labels used to measure this came from an AI (Claude), not a person. My own check covers only 5 headlines, too few to prove the labels are right. Demand news is the weakest type, at 75% correct.
 - The eight stocks are large survivors chosen with hindsight, so they do not represent the whole industry.
 - Yahoo Finance prices come through an unofficial free tool and may contain errors.
 - An event study measures reactions. It is not a trading strategy.
 
 ## What didn't work
 
-Nothing to report yet. This section will be filled in as the study runs.
+- The first demand news rule was right only 35% of the time, because it mistook adverts for market reports for news. Rejecting headlines with the word "market" raised that to 75% on new headlines, still below the 80% target.
+- My first attempt at labelling headlines by hand was unreliable, so AI labels are used instead.

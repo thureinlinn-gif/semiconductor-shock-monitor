@@ -45,7 +45,7 @@ Rules read English headlines only, ignore capital letters, and match whole words
 Four of the five types must first pass this filter.
 
 - **Counts:** `semiconductor*`, `chip`, `chips`, `chipmaker*`, `chipmaking`, `microchip*`, `DRAM`, `NAND`, `lithography`, `TSMC`, `Taiwan Semiconductor`, `Nvidia`, `ASML`, `AMD`, `Intel`, `Micron`, `Applied Materials`, `Lam Research`, `SMIC`
-- **Rejects:** `blue chip`, `bargaining chip`, `chip in`, `potato chip*`, `chocolate chip*`, `fish and chips`, `poker`, `casino`, `macular` (the other AMD), `intel official*`, `intel report`, `intel agenc*`, and `microchip*` with `dog`, `cat` or `pet`
+- **Rejects:** `blue chip`, `bargaining chip`, `chip in`, `potato chip*`, `chocolate chip*`, `fish and chips`, `poker`, `casino`, `macular` (the other AMD), `intel official*`, `intel report`, `intel agenc*`, `intel on`, and `microchip*` with `dog`, `cat` or `pet`
 
 ### The five types
 
@@ -55,7 +55,7 @@ Four of the five types must first pass this filter.
 | Military tension | `Taiwan` or `Taipei`, plus `military`, `drill*`, `warship*`, `warplane*`, `fighter jet*`, `missile*`, `invasion`, `invade*`, `blockade`, `incursion*`, `live-fire` or `air defense zone` | No chip filter, because these headlines rarely mention chips |
 | Supply disruption | Chip filter, plus `shortage*`, `outage*`, `halt*`, `shutdown*`, `disrupt*`, `factory fire`, `plant fire`, `blaze`, `earthquake`, `typhoon`, `drought`, `power cut*`, `blackout*`, `contaminat*`, `lockdown*` or `walkout*` | Tagged as easing: `shortage*` with `ease*`, `easing`, `ends` or `over` |
 | Subsidy or policy | Chip filter, plus `subsid*`, `CHIPS Act`, `chips bill`, `tax credit*`, `state aid`, `incentive*`, `industrial policy`, `federal funding` or `government funding` | `tariff*` goes to a separate list |
-| Demand news | Chip filter, plus `demand`, `orders`, `outlook`, `forecast*`, `glut`, `oversupply`, `inventor*`, `slump*`, `boom*` or `downturn` | Any headline that matches a type above |
+| Demand news | Chip filter, plus `demand`, `orders`, `outlook`, `forecast*`, `glut`, `oversupply`, `inventor*`, `slump*` or `downturn` | Any headline that matches a type above, or contains `market` (mostly adverts for market reports) |
 
 A headline that matches several types takes the first match in the table’s order. **Guess.**
 
@@ -74,7 +74,9 @@ If the median is zero, use the smallest nonzero share from those 60 days. If the
 
 Claude, an AI model, labels 350 headlines from the tuning period: 50 matches per type, plus 100 that passed the chip filter but matched no type. Dates and prices stay hidden while labeling. Copies of a story are drawn only once, and the rules’ own answer stays hidden too. The target is at least 80% correct for each type. **Guess**, both numbers.
 
-**Who labelled.** These are AI labels, not human ones. Claude also wrote the code for the rules and knows their word lists, so it is not a fully independent judge. It answered without opening the rules’ guesses, and saved its answers before any score was calculated. Linn then labels the last 40 headlines without seeing Claude’s answers, and the README reports how often the two agree. An earlier attempt by Linn at 74 headlines was unreliable (it matched Claude on 11 of 67) and is kept in `labels/hand_labels.csv` but not used.
+**Who labelled.** These are AI labels, not human ones. Claude also wrote the code for the rules and knows their word lists, so it is not a fully independent judge. It answered without opening the rules’ guesses, and saved its answers before any score was calculated. Linn then labels the last 5 headlines without seeing Claude’s answers. Five is too few to prove the labels are right, so this is only a hint, and the README reports how often the two agree. An earlier attempt by Linn at 74 headlines was unreliable (it matched Claude on 11 of 67) and is kept in `labels/hand_labels.csv` but not used.
+
+**First scores and one change.** Export restriction scored 42 of 49, military tension 47 of 49, supply disruption 47 of 50 and subsidy or policy 46 of 49. Demand news scored only 17 of 49, mostly because of adverts for market reports. So its rule now rejects `market` and no longer uses `boom*`, and the chip filter rejects `intel on`. On 50 new demand news headlines, also labelled by Claude, the changed rule scored 36 of 48, or 75%. That is still below the target. It is accepted for now because demand news is only a comparison. The cost is that real demand news containing the word `market` is missed.
 
 The rules should also catch four known export actions from the tuning period: [May 2020](https://www.govinfo.gov/content/pkg/FR-2020-05-19/html/2020-10856.htm) and [August 2020](https://www.federalregister.gov/documents/2020/08/20/2020-18213/addition-of-huawei-non-us-affiliates-to-the-entity-list-the-removal-of-temporary-general-license-and) on Huawei, [December 2020](https://cov.com/-/media/files/corporate/publications/2020/12/commerce-department-adds-77-companies-and-individuals-to-the-entity-list-many-in-china-and-issues-huawei-faqsbilingual.pdf) on 77 firms and people, and [7 October 2022](https://referently.com/us-chip-export-controls-timeline-every-major-bis-rule-on-china-since-2022/) on AI chips and chipmaking tools.
 

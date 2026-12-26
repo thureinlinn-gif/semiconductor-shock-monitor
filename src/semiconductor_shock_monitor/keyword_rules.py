@@ -17,7 +17,7 @@ CHIP_WORDS = (
 NOT_CHIP_WORDS = (
     "blue chip", "bargaining chip", "chip in", "potato chip*", "chocolate chip*",
     "fish and chips", "poker", "casino", "macular", "intel official*", "intel report",
-    "intel agenc*",
+    "intel agenc*", "intel on",
 )
 PETS = ("dog", "cat", "pet")
 
@@ -48,8 +48,10 @@ SUBSIDY_WORDS = (
 )
 DEMAND_WORDS = (
     "demand", "orders", "outlook", "forecast*", "glut", "oversupply", "inventor*", "slump*",
-    "boom*", "downturn",
+    "downturn",
 )
+# Adverts for market research reports nearly always contain this word.
+NOT_DEMAND_WORDS = ("market",)
 
 
 @dataclass(frozen=True)
@@ -99,6 +101,6 @@ def classify(headline: str) -> Label | None:
         return Label("tariff")
     if chips and has_any(headline, SUBSIDY_WORDS):
         return Label("subsidy or policy")
-    if chips and has_any(headline, DEMAND_WORDS):
+    if chips and has_any(headline, DEMAND_WORDS) and not has_any(headline, NOT_DEMAND_WORDS):
         return Label("demand news")
     return None

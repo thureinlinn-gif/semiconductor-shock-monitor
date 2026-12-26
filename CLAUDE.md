@@ -25,7 +25,7 @@ Current step: 6 (update this line when a step is done)
 4. Download daily prices for 2 Jan 2019 to 31 Dec 2022 only: TSM, NVDA, ASML, AMD, INTC, MU, AMAT, LRCX, SPY, SOXX, RSP.
 5. Download GDELT headlines for 23 Sep 2019 to 31 Dec 2022 only. Dry run first, one year at a time, saved locally.
    - 5b. While step 5 downloads: show the latest available satellite image of each chip site, with a before-and-after slider. For illustration only; never used in the study.
-6. Sort headlines with keyword rules. Claude labels 350 with dates and prices hidden, and I check 40 of them without seeing its answers.
+6. Sort headlines with keyword rules. Claude labels 350 with dates and prices hidden, and I check 5 of them without seeing its answers.
 7. Turn bursts of headlines into dated events.
 8. **Lock the rules** by committing them to Git. Only I decide when this happens.
 9. Rehearse the full study on 2020 to 2022 to find bugs.

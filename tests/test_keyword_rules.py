@@ -18,6 +18,8 @@ from semiconductor_shock_monitor.keyword_rules import Label, classify, is_about_
         ("New tariffs on semiconductors", Label("tariff")),
         ("Micron raises outlook", Label("demand news")),
         ("Intel reports strong demand", Label("demand news")),
+        ("Global Chip Market Outlook and Forecast", None),
+        ("Lawmakers demand intel on spies", None),
         ("Nvidia opens an office", None),
         ("Warships seen near Norway", None),
         ("Export controls on wheat", None),

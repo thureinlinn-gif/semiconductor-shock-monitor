@@ -64,9 +64,10 @@ def main() -> None:
         return
     headlines = pd.read_csv(HEADLINES_FILE).query("id >= @FIRST_CHECK_ID")
     labels = load_hand_labels()
-    st.progress(len(labels) / len(headlines), text=f"{len(labels)} of {len(headlines)} done")
-
     waiting = headlines[~headlines["id"].isin(labels)]
+    done = len(headlines) - len(waiting)
+    st.progress(done / len(headlines), text=f"{done} of {len(headlines)} done")
+
     if waiting.empty:
         st.success("All done. Now run scripts/score_labels.py.")
     else:
@@ -84,7 +85,7 @@ def main() -> None:
                 on_click=record,
                 args=(int(current["id"]), answer),
             )
-    st.button("Undo last answer", disabled=not labels, on_click=undo)
+    st.button("Undo last answer", disabled=done == 0, on_click=undo)
     with st.expander("What each choice means", expanded=True):
         st.markdown(GUIDE)
 

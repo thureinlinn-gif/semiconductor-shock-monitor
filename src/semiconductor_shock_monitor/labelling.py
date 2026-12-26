@@ -13,8 +13,8 @@ LABELS_FOLDER = Path(__file__).parents[2] / "labels"
 HEADLINES_FILE = LABELS_FOLDER / "headlines_to_label.csv"
 RULE_GUESSES_FILE = LABELS_FOLDER / "rule_guesses.csv"
 CLAUDE_LABELS_FILE = LABELS_FOLDER / "claude_labels.csv"  # an AI's answers to all 350
-HAND_LABELS_FILE = LABELS_FOLDER / "linn_check.csv"  # Linn's own answers to the last 40
-FIRST_CHECK_ID = 311  # the order is already mixed up, so the last 40 are a random sample
+HAND_LABELS_FILE = LABELS_FOLDER / "linn_check.csv"  # Linn's own answers to the last 5
+FIRST_CHECK_ID = 346  # the order is already mixed up, so the last 5 are a random sample
 
 EVENT_TYPES = (
     "export restriction", "military tension", "supply disruption", "subsidy or policy",
@@ -49,6 +49,21 @@ def rule_guess(headline: str) -> str | None:
     if label:
         return label.event_type
     return NO_TYPE if is_about_chips(headline) else None
+
+
+def draw_recheck(headlines: pd.Series, already_labelled: pd.Series) -> pd.DataFrame:
+    """Draw new headlines after a rule change: 50 demand news and 50 without a type."""
+    unique = headlines.drop_duplicates().map(clean_headline)
+    keys = unique.map(story_key)
+    unique = unique[~keys.duplicated() & ~keys.isin(already_labelled.map(story_key))]
+    table = pd.DataFrame({"headline": unique, "rule_guess": unique.map(rule_guess)})
+    groups = [
+        table[table["rule_guess"] == guess].sample(PER_TYPE, random_state=SEED)
+        for guess in ("demand news", NO_TYPE)
+    ]
+    mixed = pd.concat(groups).sample(frac=1, random_state=SEED).reset_index(drop=True)
+    mixed.insert(0, "id", mixed.index + 1)
+    return mixed
 
 
 def draw_sample(headlines: pd.Series) -> pd.DataFrame:

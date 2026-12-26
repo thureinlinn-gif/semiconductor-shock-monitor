@@ -29,13 +29,14 @@ def main() -> None:
             f"({row.percent:3.0f}%), {row.not_sure} not sure  {verdict}"
         )
 
-    linn = load_hand_labels()
+    linn = {i: answer for i, answer in load_hand_labels().items() if i >= FIRST_CHECK_ID}
     needed = int((guesses["id"] >= FIRST_CHECK_ID).sum())
     if len(linn) < needed:
         print(f"\nLinn's check: {len(linn)} of {needed} done, so agreement is not shown yet.")
         return
     same, compared = agreement(linn, claude)
     print(f"\nLinn and Claude gave the same answer on {same} of {compared} headlines.")
+    print("This is a very small check, so it is a hint and not proof.")
 
 
 if __name__ == "__main__":
