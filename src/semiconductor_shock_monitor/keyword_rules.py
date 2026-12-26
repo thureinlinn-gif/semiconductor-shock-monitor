@@ -7,6 +7,7 @@ A * at the end of a word matches any ending.
 
 import re
 from dataclasses import dataclass
+from functools import cache
 
 CHIP_WORDS = (
     "semiconductor*", "chip", "chips", "chipmaker*", "chipmaking", "microchip*", "DRAM", "NAND",
@@ -59,6 +60,7 @@ class Label:
     easing: bool = False
 
 
+@cache  # build each pattern once, because it is used on every headline
 def word_pattern(words: tuple[str, ...]) -> str:
     """Turn a word list into one search pattern that works in both Python and BigQuery."""
     pieces = [re.escape(word).replace(r"\*", r"\w*").replace(r"\ ", r"\s+") for word in words]

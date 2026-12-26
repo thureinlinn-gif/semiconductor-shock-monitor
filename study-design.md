@@ -34,6 +34,8 @@ Missing news data
 
 **Missing news.** GDELT’s news graph has [no data from 14 June to 2 July 2025](https://arxiv.org/abs/2611.11316). Trading days from 16 June to 2 July 2025 are excluded. So are the five after them, when a returning feed could look like a spike. A partial reconstruction exists, but it holds about 14% of normal volume and cannot support a spike rule.
 
+**The same rule for every gap.** GDELT normally publishes every 15 minutes. A trading day, counted from one market close to the next, is excluded when at least half of its 15-minute batches are missing. So are the five trading days after it. Excluded days cannot hold an event, cannot be drawn as random dates, and are left out of the 60-day medians. The one-half cutoff is a **Guess**, chosen from article counts alone, before any returns were calculated. In the tuning period it removes 33 trading days from 9 October to 24 November 2020 and 6 from 11 to 18 November 2022. None of the four known export actions below falls on those days.
+
 ## Event types and keyword rules
 
 Rules read English headlines only, ignore capital letters, and match whole words. A `*` matches any ending. All word lists are a **Guess** until they are checked against hand-labeled headlines.
@@ -70,7 +72,7 @@ If the median is zero, use the smallest nonzero share from those 60 days. If the
 
 ### Checking the rules
 
-Linn labels about 350 headlines from the tuning period: 50 matches per type, plus 100 that passed the chip filter but matched no type. Dates and prices stay hidden while labeling. The target is at least 80% correct for each type. **Guess**, both numbers.
+Linn labels about 350 headlines from the tuning period: 50 matches per type, plus 100 that passed the chip filter but matched no type. Dates and prices stay hidden while labeling. Copies of a story are drawn only once, and the rules’ own answer stays hidden too. The target is at least 80% correct for each type. **Guess**, both numbers.
 
 The rules should also catch four known export actions from the tuning period: [May 2020](https://www.govinfo.gov/content/pkg/FR-2020-05-19/html/2020-10856.htm) and [August 2020](https://www.federalregister.gov/documents/2020/08/20/2020-18213/addition-of-huawei-non-us-affiliates-to-the-entity-list-the-removal-of-temporary-general-license-and) on Huawei, [December 2020](https://cov.com/-/media/files/corporate/publications/2020/12/commerce-department-adds-77-companies-and-individuals-to-the-entity-list-many-in-china-and-issues-huawei-faqsbilingual.pdf) on 77 firms and people, and [7 October 2022](https://referently.com/us-chip-export-controls-timeline-every-major-bis-rule-on-china-since-2022/) on AI chips and chipmaking tools.
 

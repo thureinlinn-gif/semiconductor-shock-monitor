@@ -18,8 +18,8 @@ Rules are set on 2020 to 2022 news, locked, and then tested once on later data.
 - [x] World map of chip sites, with the latest satellite image of each
 - [x] Event-study maths, tested by finding a -5% shock planted in invented prices
 - [x] Daily prices for 2019 to 2022
-- [ ] News headlines for 2019 to 2022 (code written, download not started)
-- [ ] Headline rules checked against about 350 hand-labelled headlines
+- [x] News headlines for 2019 to 2022, about 517,000 of them
+- [ ] Headline rules checked against 350 hand-labelled headlines (labelling page ready, labels not finished)
 - [ ] Rules locked, then tested once on 2023 to 2026
 
 ## Set up
@@ -39,6 +39,8 @@ python -m venv .venv
 .\.venv\Scripts\python.exe scripts\download_prices.py                  # 2019 to 2022 prices
 .\.venv\Scripts\python.exe -m streamlit run src\semiconductor_shock_monitor\dashboard.py
 .\.venv\Scripts\python.exe scripts\download_headlines.py --project YOUR_PROJECT_ID   # size check only
+.\.venv\Scripts\python.exe -m streamlit run src\semiconductor_shock_monitor\label_page.py   # label headlines
+.\.venv\Scripts\python.exe scripts\score_labels.py                   # score the rules
 ```
 
 In Git Bash, use `/` instead of `\`.
@@ -47,6 +49,7 @@ In Git Bash, use `/` instead of `\`.
 
 - The map is a hand-made selection with approximate locations.
 - Satellite images are the latest mostly clear ones, not live, and play no part in the study.
+- GDELT has gaps. The proposed rules leave out 39 trading days, mostly in October and November 2020.
 - Keyword rules miss some headlines and mislabel others. Their accuracy has not been measured yet.
 - The eight stocks are large survivors chosen with hindsight, so they do not represent the whole industry.
 - Yahoo Finance prices come through an unofficial free tool and may contain errors.
