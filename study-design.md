@@ -38,7 +38,7 @@ Missing news data
 
 ## Event types and keyword rules
 
-Rules read English headlines only, ignore capital letters, and match whole words. A `*` matches any ending. All word lists are a **Guess** until they are checked against hand-labeled headlines.
+Rules read English headlines only, ignore capital letters, and match whole words. A `*` matches any ending. All word lists are a **Guess** until they are checked against labeled headlines.
 
 ### Chip filter
 
@@ -72,7 +72,9 @@ If the median is zero, use the smallest nonzero share from those 60 days. If the
 
 ### Checking the rules
 
-Linn labels about 350 headlines from the tuning period: 50 matches per type, plus 100 that passed the chip filter but matched no type. Dates and prices stay hidden while labeling. Copies of a story are drawn only once, and the rules’ own answer stays hidden too. The target is at least 80% correct for each type. **Guess**, both numbers.
+Claude, an AI model, labels 350 headlines from the tuning period: 50 matches per type, plus 100 that passed the chip filter but matched no type. Dates and prices stay hidden while labeling. Copies of a story are drawn only once, and the rules’ own answer stays hidden too. The target is at least 80% correct for each type. **Guess**, both numbers.
+
+**Who labelled.** These are AI labels, not human ones. Claude also wrote the code for the rules and knows their word lists, so it is not a fully independent judge. It answered without opening the rules’ guesses, and saved its answers before any score was calculated. Linn then labels the last 40 headlines without seeing Claude’s answers, and the README reports how often the two agree. An earlier attempt by Linn at 74 headlines was unreliable (it matched Claude on 11 of 67) and is kept in `labels/hand_labels.csv` but not used.
 
 The rules should also catch four known export actions from the tuning period: [May 2020](https://www.govinfo.gov/content/pkg/FR-2020-05-19/html/2020-10856.htm) and [August 2020](https://www.federalregister.gov/documents/2020/08/20/2020-18213/addition-of-huawei-non-us-affiliates-to-the-entity-list-the-removal-of-temporary-general-license-and) on Huawei, [December 2020](https://cov.com/-/media/files/corporate/publications/2020/12/commerce-department-adds-77-companies-and-individuals-to-the-entity-list-many-in-china-and-issues-huawei-faqsbilingual.pdf) on 77 firms and people, and [7 October 2022](https://referently.com/us-chip-export-controls-timeline-every-major-bis-rule-on-china-since-2022/) on AI chips and chipmaking tools.
 
@@ -147,7 +149,7 @@ All six are reported, whatever they show.
 
 ## Rules against look-ahead
 
-Returns never choose a rule, even in the tuning period. Word lists and spike thresholds are judged only on hand labels and event counts.
+Returns never choose a rule, even in the tuning period. Word lists and spike thresholds are judged only on headline labels and event counts.
 
 1. Pull tuning-period headlines. Adjust the rules using labels alone.
 2. Commit the word lists, thresholds, windows and tests to the repository, with a date. This is the lock.

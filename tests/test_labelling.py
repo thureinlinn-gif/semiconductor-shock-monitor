@@ -9,7 +9,7 @@ from streamlit.testing.v1 import AppTest
 from semiconductor_shock_monitor import label_page, labelling
 from semiconductor_shock_monitor.labelling import (
     EVENT_TYPES, NO_TYPE, NOT_SURE, clean_headline, draw_sample, load_hand_labels,
-    save_hand_labels, score, story_key,
+    agreement, save_hand_labels, score, story_key,
 )
 
 EXAMPLES = (
@@ -104,11 +104,25 @@ def test_a_double_press_does_not_answer_the_next_headline(tmp_path, monkeypatch)
     assert load_hand_labels(answers) == {1: "tariff"}
 
 
-def open_page(tmp_path, monkeypatch, min_seconds):
+def test_page_shows_only_the_check_headlines(tmp_path, monkeypatch):
+    page, answers = open_page(tmp_path, monkeypatch, min_seconds=0, first_id=2)
+    page.button(key="tariff").click().run()
+    assert load_hand_labels(answers) == {2: "tariff"}
+    assert "All done" in page.success[0].value
+
+
+def test_agreement_leaves_out_not_sure_and_unshared_headlines():
+    first = {1: "tariff", 2: NO_TYPE, 3: NOT_SURE, 4: "tariff"}
+    second = {1: "tariff", 2: "tariff", 3: "tariff"}
+    assert agreement(first, second) == (1, 2)
+
+
+def open_page(tmp_path, monkeypatch, min_seconds, first_id=1):
     headlines, answers = tmp_path / "headlines.csv", tmp_path / "answers.csv"
     pd.DataFrame({"id": [1, 2], "headline": ["First <b>", "Second"]}).to_csv(headlines, index=False)
     monkeypatch.setattr(labelling, "HEADLINES_FILE", headlines)
     monkeypatch.setattr(labelling, "MIN_SECONDS_PER_HEADLINE", min_seconds)
+    monkeypatch.setattr(labelling, "FIRST_CHECK_ID", first_id)
     monkeypatch.setattr(labelling.load_hand_labels, "__defaults__", (answers,))
     monkeypatch.setattr(labelling.save_hand_labels, "__defaults__", (answers,))
     page = AppTest.from_file(label_page.__file__, default_timeout=20).run()

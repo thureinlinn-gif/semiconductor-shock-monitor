@@ -12,7 +12,9 @@ from semiconductor_shock_monitor.keyword_rules import classify, is_about_chips
 LABELS_FOLDER = Path(__file__).parents[2] / "labels"
 HEADLINES_FILE = LABELS_FOLDER / "headlines_to_label.csv"
 RULE_GUESSES_FILE = LABELS_FOLDER / "rule_guesses.csv"
-HAND_LABELS_FILE = LABELS_FOLDER / "hand_labels.csv"
+CLAUDE_LABELS_FILE = LABELS_FOLDER / "claude_labels.csv"  # an AI's answers to all 350
+HAND_LABELS_FILE = LABELS_FOLDER / "linn_check.csv"  # Linn's own answers to the last 40
+FIRST_CHECK_ID = 311  # the order is already mixed up, so the last 40 are a random sample
 
 EVENT_TYPES = (
     "export restriction", "military tension", "supply disruption", "subsidy or policy",
@@ -92,8 +94,15 @@ def save_hand_labels(labels: dict[int, str], path: Path = HAND_LABELS_FILE) -> N
             time.sleep(SECONDS_BETWEEN_ATTEMPTS)
 
 
+def agreement(first: dict[int, str], second: dict[int, str]) -> tuple[int, int]:
+    """Return (same answers, headlines compared), leaving out any 'not sure'."""
+    pairs = [(first[i], second[i]) for i in first.keys() & second.keys()]
+    sure = [pair for pair in pairs if NOT_SURE not in pair]
+    return sum(a == b for a, b in sure), len(sure)
+
+
 def score(rule_guesses: pd.DataFrame, labels: dict[int, str]) -> pd.DataFrame:
-    """Compare the rules with the hand labels. 'Not sure' answers are counted but not scored."""
+    """Compare the rules with the labels. 'Not sure' answers are counted but not scored."""
     table = rule_guesses.assign(answer=rule_guesses["id"].map(labels)).dropna(subset="answer")
     rows = []
     for guess in (*EVENT_TYPES, NO_TYPE):

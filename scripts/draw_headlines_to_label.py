@@ -3,6 +3,7 @@
 import pandas as pd
 
 from semiconductor_shock_monitor.labelling import (
+    CLAUDE_LABELS_FILE,
     HAND_LABELS_FILE,
     HEADLINES_FILE,
     LABELS_FOLDER,
@@ -16,7 +17,7 @@ NEWS_FOLDER = LABELS_FOLDER.parent / "data" / "raw" / "gdelt"
 
 def main() -> None:
     """Draw the sample, unless labelling has already started."""
-    if HAND_LABELS_FILE.exists():
+    if HAND_LABELS_FILE.exists() or CLAUDE_LABELS_FILE.exists():
         raise SystemExit("Labelling has already started, so the headlines were not redrawn.")
     years = range(TUNING_START.year, TUNING_END.year + 1)
     news = pd.concat(

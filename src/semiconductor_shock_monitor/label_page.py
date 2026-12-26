@@ -8,6 +8,7 @@ import streamlit as st
 
 from semiconductor_shock_monitor.labelling import (
     ANSWERS,
+    FIRST_CHECK_ID,
     HEADLINES_FILE,
     MIN_SECONDS_PER_HEADLINE,
     load_hand_labels,
@@ -61,7 +62,7 @@ def main() -> None:
     if not HEADLINES_FILE.exists():
         st.error("Run scripts/draw_headlines_to_label.py first.")
         return
-    headlines = pd.read_csv(HEADLINES_FILE)
+    headlines = pd.read_csv(HEADLINES_FILE).query("id >= @FIRST_CHECK_ID")
     labels = load_hand_labels()
     st.progress(len(labels) / len(headlines), text=f"{len(labels)} of {len(headlines)} done")
 
