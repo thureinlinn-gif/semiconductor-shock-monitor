@@ -17,7 +17,7 @@ I am a beginner in finance. Explain each new term in plain English before you us
 ## Build order
 This order replaces the weekly milestones further down where they differ.
 
-Current step: 6 (update this line when a step is done)
+Current step: 8 (update this line when a step is done)
 
 1. Set up the folder layout, pinned dependencies, Git and one tiny test.
 2. Show a hand-made list of chip sites on a world map in Streamlit.

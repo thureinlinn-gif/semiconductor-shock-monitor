@@ -1,0 +1,133 @@
+day,event_type,easing,times_usual,headlines,sites,top_headline
+2020-01-02,military tension,False,94.08228199844504,119.0,387.0,Helicopter crash kills Taiwan's top military officer and 7 others
+2020-01-16,military tension,False,7.066921898314179,12.0,54.0,Taiwan holds latest military drills following elections
+2020-01-23,demand news,False,7.2176987897786,15.0,15.0,STMicro earnings beat estimates on demand for next-generation chips
+2020-02-10,military tension,False,7.046654906701276,14.0,27.0,Chinese military aircraft cross into Taiwan airspace: Taipei
+2020-02-14,demand news,False,11.220081176676892,22.0,23.0,Nvidia forecast tops expectations on cloud sales despite coronavirus hit
+2020-02-18,export restriction,False,14.509463879635778,14.0,15.0,U.S. Considering Restrictions to Curb Chinese Access to Chip Tech
+2020-02-24,military tension,False,4.557784323036008,9.0,58.0,Sanders says he'd meet with Kim Jong Un as president and would take action if China invaded Taiwan
+2020-03-18,demand news,False,5.550679995066253,11.0,19.0,Samsung expects chip demand growth despite coronavirus turmoil
+2020-03-25,military tension,False,4.933687858510619,10.0,13.0,Taiwan anger over China military drills during virus outbreak
+2020-03-26,demand news,False,7.240223179894989,15.0,17.0,Micron sees revenue above estimates as demand rises for remote-work devices
+2020-04-08,supply disruption,False,14.434864042140049,7.0,12.0,"With Singapore lockdown underway, 'essential' chipmakers count on less disruption"
+2020-04-09,demand news,False,5.759014069871557,11.0,10.0,"3D Semiconductor Packaging Industry - Growth Analysis, Trends, Demand, Competitive Landscape to 2023"
+2020-04-13,military tension,False,6.24248497465287,20.0,33.0,Taiwan says Chinese carrier group drills close to island
+2020-04-24,demand news,False,14.223549963446082,27.0,28.0,"Coronavirus clouds Intel outlook, despite short-term bump from PC buying"
+2020-04-29,supply disruption,False,7.157223961665045,5.0,51.0,Belgians urged to support farmers by eating chips during lockdown
+2020-05-14,military tension,False,8.193150624931713,15.0,36.0,US Warship Sails Through Waterway Separating China and Taiwan
+2020-05-15,export restriction,False,147.01309987447294,26.0,27.0,US to restrict Huawei development of semiconductors
+2020-05-18,demand news,False,3.2052821788125234,12.0,12.0,3D Semiconductor Packaging Covid 19 - Sales Revenue and Regional Forecast 2023
+2020-05-28,military tension,False,4.787820949138942,9.0,15.0,Taiwan eyes further US arms purchases with new anti-ship missile
+2020-06-05,military tension,False,4.259044869296342,8.0,24.0,US warship sails through Taiwan Strait on Tiananmen anniversary
+2020-06-19,military tension,False,3.2792372757357193,9.0,31.0,"$6.9 Billion US Military Initiative Would Benefit Taiwan, Vietnam"
+2020-06-30,demand news,False,6.193041198698418,12.0,14.0,"White House Says President Trump Wasn't Briefed On Russia Bounty Intel, Lawmakers Demand Answers"
+2020-07-10,military tension,False,7.584772903424799,21.0,24.0,U.S. approves $620 million missile upgrade package for Taiwan
+2020-07-16,demand news,False,8.796518052739662,17.0,12.0,TSMC second-quarter net profit jumps 81% on demand for faster chips
+2020-07-24,demand news,False,4.522498628857299,8.0,11.0,Intel slumps after chip production process delayed again
+2020-08-10,export restriction,False,20.447361279945074,28.0,187.0,Huawei: Smartphone chips running out under US sanctions
+2020-08-11,military tension,False,3.3423416523547784,15.0,16.0,PLA fighter jets cross 'middle line' of Taiwan Straits an hour before US official's meeting with Tsai Ing-wen
+2020-08-18,export restriction,False,46.49993073821189,21.0,120.0,US tightens restrictions on Huawei's access to chip technology
+2020-09-08,export restriction,False,35.08559433952808,84.0,101.0,Exclusive: Trump administration weighs blacklisting China's chipmaker SMIC
+2020-09-10,military tension,False,3.0715870360641735,19.0,30.0,Chinese fighter jets buzz Taiwan for a second day as tensions rise : The Asahi Shimbun
+2020-09-15,demand news,False,4.727525987555906,5.0,15.0,"S.Korea's ICT export grows in August on demand for chip, computer"
+2020-09-17,export restriction,False,8.764833744094991,9.0,12.0,Chip group to warn Trump administration against blacklisting China's SMIC
+2020-09-18,military tension,False,10.339556285355869,59.0,213.0,Senior US envoy holds talks in Taiwan amid Chinese drills
+2020-09-28,export restriction,False,42.14243082305018,71.0,97.0,US imposes restrictions on exports to China's top chipmaker
+2020-10-06,supply disruption,False,15.899102987374622,12.0,13.0,NVIDIA CEO says RTX 3080 and 3090 supply shortage will last throughout 2020
+2020-11-30,export restriction,False,13.568245267207615,33.0,48.0,Exclusive: Trump to add China's SMIC and CNOOC to defense blacklist - sources
+2020-12-04,supply disruption,False,16.39610382499066,15.0,14.0,China's car production may face disruptions from chip shortage- VW says
+2020-12-17,supply disruption,False,6.0187591047073,6.0,34.0,"Global Chip Shortage Threatens Production of Laptops, Smartphones"
+2020-12-18,export restriction,False,33.10955885091618,49.0,103.0,"US blacklists top Chinese chipmaker, alleging military ties"
+2020-12-31,military tension,False,3.5873890355587275,14.0,41.0,US Warships Sail Taiwan Strait for Second Time This Month
+2021-01-05,demand news,False,14.023352386397947,13.0,15.0,Dialog Semiconductor Updates Its Q4 2020 Revenue Outlook
+2021-01-08,supply disruption,False,11.09329074526875,19.0,16.0,Chip shortage forces Nissan to cut Note compact car production
+2021-01-19,supply disruption,False,8.500101158105986,50.0,80.0,"Trump Admin Slams China's Huawei, Halting Shipments From Intel, Others"
+2021-01-22,demand news,False,13.402216667542767,14.0,18.0,"Intel forecasts first-quarter revenue, profit above estimate as PC chip sales see some recovery"
+2021-01-25,military tension,False,11.002184989494546,87.0,240.0,US reaffirms Taiwan support after China sends warplanes
+2021-01-27,supply disruption,False,7.901405291917632,21.0,23.0,Taiwan says chipmakers to prioritise auto chips amid global shortage
+2021-02-04,supply disruption,False,21.65360369900956,63.0,82.0,GM announces temporary layoffs at CAMI plant amid worldwide chip shortage
+2021-02-05,military tension,False,4.289428001040345,20.0,23.0,China says US 'creating tensions' after warship sails near Taiwan
+2021-02-12,supply disruption,False,8.321459567969402,40.0,44.0,Biden Team Pledges Aggressive Steps to Address Chip Shortage
+2021-02-24,supply disruption,False,5.514209073437345,42.0,44.0,Biden rushes to address global computer chip shortage via latest executive order
+2021-02-25,demand news,False,7.564118258764022,14.0,19.0,"With computer chips scarce, Biden orders supply chain review"
+2021-03-01,subsidy or policy,False,6.290828228066651,4.0,13.0,Analysis: How idled car factories super-charged a push for U.S. chip subsidies
+2021-03-04,export restriction,False,11.275114484204238,6.0,10.0,Exclusive: US suppliers to Chinese chip giant SMIC slow to get export licenses
+2021-03-05,demand news,False,4.513417843948134,9.0,10.0,Broadcom forecasts strong current-quarter sales on chip demand
+2021-03-10,military tension,False,6.761945488933905,25.0,38.0,China accuses US admiral of 'hyping up' Taiwan invasion threat
+2021-03-25,military tension,False,4.239799404168682,21.0,32.0,Taiwan says has begun mass production of long-range missile
+2021-04-01,demand news,False,10.889333421480968,29.0,27.0,Taiwan's TSMC plans $100 billion investment to meet demand
+2021-04-06,military tension,False,4.7288457482911515,25.0,63.0,China holds aircraft carrier drills in waters near Taiwan
+2021-04-09,supply disruption,False,4.12060951742639,77.0,131.0,"Chip shortage forces more production cuts by GM, Ford"
+2021-04-14,export restriction,False,16.77569107318067,7.0,10.0,Taiwan says its chip firms will adhere to new US rules blacklisting China supercomputing entities
+2021-04-15,demand news,False,3.476736247018091,10.0,26.0,Chipmaker TSMC says profit up 16.7% as demand revives
+2021-04-23,demand news,False,6.083176189986654,20.0,29.0,Intel tops expectations as chip demand high
+2021-05-19,military tension,False,3.333854865821098,20.0,40.0,China says US threatening peace as warship transits Taiwan Strait
+2021-05-27,demand news,False,8.766660413767307,26.0,183.0,Biden orders more intel investigation of COVID-19 origin
+2021-06-16,military tension,False,5.068977929798225,32.0,86.0,China Sends A Record 28 Military Planes Into Airspace Controlled By Taiwan
+2021-06-18,subsidy or policy,False,37.00226285823007,16.0,18.0,U.S. senators propose 25% tax credit for semiconductor manufacturing
+2021-07-01,demand news,False,6.069909653221855,13.0,13.0,"Micron profit beats, forecasts revenue above estimates"
+2021-07-14,demand news,False,3.5164840279839176,7.0,13.0,"Semiconductor Equipment Forecast to Post Industry High of $100 Billion in 2022, SEMI Reports"
+2021-07-16,export restriction,False,5.340248099017594,2.0,12.0,British MPs urge govt to block Chinese chips takeover bid
+2021-07-22,demand news,False,4.752009453048244,9.0,21.0,Chipmakers Worry Industry Will Produce More Than Demand
+2021-07-29,military tension,False,3.186302562911207,11.0,27.0,Any form of U.S. military contact with China's Taiwan opposed
+2021-08-12,military tension,False,3.3304865156987753,12.0,10.0,China Warplane Fleet Enters Taiwan's Air Defense Zone After Two-Month Lull
+2021-08-19,supply disruption,False,3.4910024702552533,55.0,61.0,3 Senators Urge More Taiwanese Help on Automotive Chip Shortage
+2021-09-02,supply disruption,False,3.78101839480289,86.0,169.0,"GM, Ford halt some production as chip shortage worsens"
+2021-09-15,subsidy or policy,False,20.205419925732794,8.0,11.0,EU plans 'Chips Act' to promote semiconductor self-sufficiency
+2021-09-17,military tension,False,4.053660455825302,20.0,28.0,China enters Taiwan air defence zone a day after military budget boost
+2021-09-27,military tension,False,3.529976436917951,42.0,43.0,UK warship makes rare transit through Taiwan Strait
+2021-10-05,military tension,False,12.151855231396125,78.0,96.0,"US terms Chinese military activity near Taiwan 'provocative', urges Beijing to cease coercion"
+2021-10-13,military tension,False,3.4806289550872234,25.0,98.0,"China: Military drills, flights were needed to defend Taiwan"
+2021-10-20,demand news,False,4.549160303096178,10.0,11.0,"Global and Taiwan Semiconductor Industry Report 2021-2022: How Emerging Applications are Driving Demand for Chips, Touching on AI Chips, Automotive Electronics, and Wide Bandgap Semiconductors"
+2021-10-28,demand news,False,8.407327103950335,18.0,36.0,Samsung reports robust profit thanks to chip demand
+2021-11-10,demand news,False,3.8052939164910984,8.0,11.0,Apple-supplier Infineon is still 'far away' from meeting chip demand
+2021-11-18,demand news,False,4.703475131033454,10.0,17.0,"Nasdaq futures boosted by tech demand, Nvidia earnings"
+2021-12-07,subsidy or policy,False,9.57366117875004,5.0,25.0,"Big Tech, Chipmakers Power Nasdaq as Omicron Worries Subside"
+2022-01-07,demand news,False,5.415895774588774,11.0,16.0,"Samsung Electronics Q4 profit jumps on server chip demand, foundry margins"
+2022-01-24,military tension,False,3.9238996737669325,63.0,126.0,"China sends 39 warplanes toward Taiwan, largest in new year"
+2022-01-26,supply disruption,False,3.3198504613334343,61.0,75.0,US warns that chip shortage could shut down factories
+2022-01-27,demand news,False,9.17935306041621,20.0,19.0,Intel Gives Weak Profit Forecast as CEO Invests in Factories
+2022-01-28,subsidy or policy,False,7.017600211620633,7.0,13.0,Ohio lured Intel's chip plant with $2B incentive package
+2022-02-08,subsidy or policy,False,10.054548593674046,20.0,19.0,EU eases state aid rules in multi-billion euro boost for chip sector
+2022-02-14,export restriction,False,5.8765051764740734,2.0,10.0,China's top chipmaker's profits soar despite US sanctions
+2022-02-17,demand news,False,4.479156926087334,11.0,15.0,Nvidia Provides Strong Revenue Outlook on Demand for Computer Chips
+2022-02-24,military tension,False,3.0414215444029464,21.0,20.0,Taiwan warns Chinese aircraft flying in air defense zone day of Russia-Ukraine invasion
+2022-02-25,export restriction,False,53.37930626196117,23.0,31.0,Japan to sanction chip exports to Russia over Ukraine
+2022-03-29,subsidy or policy,False,7.376915907206558,8.0,12.0,U.S. Senate approves $52 billion chips bill in bid to reach compromise
+2022-03-30,demand news,False,5.039555445040266,14.0,11.0,"Micron forecasts quarterly revenue above estimates, shares up"
+2022-03-31,export restriction,False,9.443575238100175,7.0,12.0,IMF warns Russia sanctions threaten to chip away at dollar dominance
+2022-04-07,demand news,False,3.336414669599833,8.0,11.0,"Samsung Earnings Top Estimates on Chip Demand, New Handsets"
+2022-04-27,demand news,False,4.011199811257535,9.0,10.0,"SK Hynix Q1 profit jumps on server chip demand, but mobile chip demand eases"
+2022-05-09,military tension,False,3.021948397492536,48.0,59.0,Japan's PM Fumio Kishida warns invasion of Ukraine could be replicated in Taiwan by China
+2022-05-16,subsidy or policy,False,3.6781013725564304,7.0,10.0,"U.S, E.U will seek to head off subsidy race over chip production, official says"
+2022-05-23,military tension,False,6.836942741681521,123.0,301.0,Biden: US would intervene with military to defend Taiwan
+2022-05-26,demand news,False,5.628636265471711,15.0,14.0,"Nvidia Revenue Forecast Letdown Sends AMD, Chipmakers Lower"
+2022-06-01,military tension,False,4.350725899777893,36.0,36.0,Chinese military says it conducted readiness patrol around Taiwan
+2022-06-08,export restriction,False,19.34166928375287,10.0,10.0,"Beijing should seize Apple's iPhone chipmaker in Taiwan if US sanctions China, top Chinese economist says"
+2022-06-24,subsidy or policy,False,10.476632007224149,10.0,12.0,Intel delays $20 bn semiconductor factory over US Chips Act
+2022-07-01,demand news,False,10.121690992508958,25.0,25.0,Chip stocks fall as Micron outlook signals easing demand
+2022-07-06,export restriction,False,24.875179378827763,12.0,12.0,China criticizes U.S. attempt to ban Dutch chipmaking tech exports to China-Xinhua
+2022-07-13,subsidy or policy,False,3.7994321476995445,4.0,37.0,Dems stress national security as computer chips bill stalls
+2022-07-14,demand news,False,5.437463846699635,15.0,16.0,TSMC posts biggest jump in profit in 8 quarters on iPhone chip demand
+2022-07-21,military tension,False,7.107993622023908,53.0,180.0,US support for Taiwan continues with sale of more military arms
+2022-07-22,export restriction,False,6.861455664221516,6.0,13.0,Chinese chipmaker overcomes US sanctions Bloomberg
+2022-07-25,subsidy or policy,False,7.026328095242956,24.0,35.0,CHIPS act could be big win for Texas if it passes
+2022-07-27,demand news,False,4.43413915486559,12.0,13.0,"Gartner forecasts chip sales growth to slow down in 2022, fall next year"
+2022-08-01,military tension,False,6.195119415002229,109.0,247.0,China announces military exercises as Pelosi's possible trip to Taiwan looms
+2022-08-02,subsidy or policy,False,7.504883286018298,14.0,14.0,Spain Short on Takers for $12 Billion in Semiconductor Subsidies
+2022-08-03,export restriction,False,12.522189328518964,12.0,93.0,China blocks some Taiwan imports but avoids chip disruption
+2022-08-09,military tension,False,18.887883927354842,189.0,341.0,"Taiwan holds drills, says China seeks control of seas"
+2022-08-10,subsidy or policy,False,30.402528007497953,61.0,122.0,"President Biden signs CHIPS act into law, aiming to boost U.S. competitiveness with China"
+2022-08-18,subsidy or policy,False,4.696761276708171,11.0,22.0,How the new CHIPS Act could ease supply constraints
+2022-08-25,demand news,False,7.567544830701164,20.0,21.0,Computer chips were in high demand. Then inflation kicked in
+2022-08-29,military tension,False,5.258523436784042,131.0,483.0,US sails warships through Taiwan Strait in 1st since Pelosi visit
+2022-09-01,export restriction,False,52.27462203626429,54.0,133.0,China demands US drop tech export curbs after Nvidia warning
+2022-09-12,export restriction,False,9.401849864323339,27.0,48.0,Banned US chips in high demand by Chinese state institutes
+2022-09-30,demand news,False,5.047702085499835,15.0,13.0,Micron forecasts first-quarter revenue below estimates as demand worsens
+2022-10-07,export restriction,False,8.648063843309032,16.0,23.0,Commerce tightens export controls on high end chips to China
+2022-10-12,demand news,False,3.5675502855665924,11.0,13.0,Intel Stock Edges Higher On Report of Big Job Cuts Amid PC Demand Slump
+2022-10-17,export restriction,False,7.641448510225792,29.0,27.0,China's Xi Pledges Victory in Tech Battle After US Chip Curbs
+2022-10-25,export restriction,False,3.7629297621418156,11.0,11.0,Why Biden's Block on Chips to China Is a Big Deal
+2022-10-26,demand news,False,4.65049726764602,14.0,18.0,Texas Instruments' Forecast Signals Chip Demand Slump Is Spreading
+2022-11-08,export restriction,False,7.560566355648555,33.0,52.0,Germany may block sale of chip factory to Chinese-owned firm
+2022-12-13,export restriction,False,8.203937988881545,40.0,56.0,"China restricts micro-chip exports, including to Russia Kommersant"

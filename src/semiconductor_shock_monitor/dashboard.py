@@ -1,12 +1,15 @@
 """World map of chip sites. Run with: streamlit run src/semiconductor_shock_monitor/dashboard.py"""
 
 from datetime import date
+from pathlib import Path
 
+import altair as alt
 import pandas as pd
 import pydeck as pdk
 import streamlit as st
 
 from semiconductor_shock_monitor.chip_sites import ROLES, load_chip_sites
+from semiconductor_shock_monitor.labelling import EVENT_TYPES
 from semiconductor_shock_monitor.satellite import (
     SatelliteImage,
     before_and_after,
@@ -17,6 +20,8 @@ from semiconductor_shock_monitor.satellite import (
 FIRST_SITE_SHOWN = "Arizona campus"  # empty desert in 2020, a huge factory now
 FIRST_PHOTO_YEAR = 2018
 DEFAULT_BEFORE_YEAR = 2020
+
+OUTPUTS_FOLDER = Path(__file__).parents[2] / "outputs"
 
 # These three colours stay distinguishable for colour-blind readers.
 ROLE_COLOURS = {
@@ -75,6 +80,54 @@ def show_satellite_images(sites: pd.DataFrame) -> None:
     )
 
 
+def with_breaks(days: pd.DataFrame) -> pd.DataFrame:
+    """Add an empty row inside each long gap, so the line stops instead of bridging it."""
+    after_gap = days[days["day"].diff() > pd.Timedelta(days=6)]
+    empty = pd.DataFrame({"day": after_gap["day"] - pd.Timedelta(days=1)})
+    return pd.concat([days, empty]).sort_values("day")
+
+
+def show_news_timeline(theme: str) -> None:
+    """Show how much news of one type there was, with a dot on every event found."""
+    st.header("When chip news spiked")
+    daily_file = OUTPUTS_FOLDER / "daily_news_2020_2022.csv"
+    events_file = OUTPUTS_FOLDER / "events_2020_2022.csv"
+    if not (daily_file.exists() and events_file.exists()):
+        st.info("Run scripts/find_events.py first.")
+        return
+    daily = pd.read_csv(daily_file, parse_dates=["day"])
+    events = pd.read_csv(events_file, parse_dates=["day"])
+    event_type = st.selectbox("Type of news", EVENT_TYPES, format_func=str.capitalize)
+    daily = daily[daily["event_type"] == event_type].assign(level=lambda t: t["share"] * 10_000)
+    events = events[events["event_type"] == event_type].merge(daily[["day", "level"]], on="day")
+
+    line_colour, dot_colour = list(ROLE_COLOURS[theme].values())[:2]
+    st.markdown(f'<span style="color:{dot_colour}">●</span> Event found', unsafe_allow_html=True)
+    x = alt.X("day:T", title=None, axis=alt.Axis(format="%b %Y", tickCount=8))
+    y = alt.Y("level:Q", title="Headlines per 10,000 articles")
+    line = alt.Chart(with_breaks(daily)).mark_line(color=line_colour, strokeWidth=1.5).encode(x=x, y=y)
+    dots = alt.Chart(events).mark_circle(color=dot_colour, size=90, opacity=1).encode(
+        x=x,
+        y=y,
+        tooltip=[
+            alt.Tooltip("day:T", title="Trading day", format="%d %b %Y"),
+            alt.Tooltip("top_headline:N", title="Most copied headline"),
+            alt.Tooltip("times_usual:Q", title="Times the usual level", format=".1f"),
+            alt.Tooltip("sites:Q", title="News sites"),
+        ],
+    )
+    st.altair_chart(line + dots)
+    st.caption(
+        "2020 to 2022 only. An event is a day with at least 3 times the usual share of news, on at "
+        "least 10 sites. The line breaks where too much news data is missing. Some events are "
+        "mistakes made by the keyword rules. This shows news, not stock reactions."
+    )
+    shown = events[["day", "top_headline", "times_usual", "sites"]].assign(
+        day=events["day"].dt.date, times_usual=events["times_usual"].round(1)
+    )
+    st.dataframe(shown, hide_index=True)
+
+
 def main() -> None:
     """Draw the page."""
     st.set_page_config(page_title="Chip supply-chain map", layout="wide")
@@ -119,6 +172,7 @@ def main() -> None:
     )
     st.dataframe(sites, hide_index=True)
     show_satellite_images(sites)
+    show_news_timeline(theme)
 
 
 if __name__ == "__main__":

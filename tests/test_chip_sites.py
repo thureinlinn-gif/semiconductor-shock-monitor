@@ -2,6 +2,7 @@ from datetime import date
 from io import BytesIO
 from pathlib import Path
 
+import pandas as pd
 import pytest
 import streamlit as st
 from PIL import Image
@@ -58,3 +59,9 @@ def test_dashboard_still_works_when_the_image_service_is_down(monkeypatch):
     assert not app.exception
     assert len(app.dataframe[0].value) == len(load_chip_sites())
     assert "did not answer" in app.warning[0].value
+
+
+def test_the_line_stops_at_a_long_gap_but_not_at_a_weekend():
+    days = pd.DataFrame({"day": pd.to_datetime(["2021-01-08", "2021-01-11", "2021-01-29"]), "level": 1.0})
+    result = dashboard.with_breaks(days)
+    assert result["level"].isna().tolist() == [False, False, True, False]
