@@ -2,6 +2,7 @@
 
 import html
 import re
+import time
 from pathlib import Path
 
 import pandas as pd
@@ -24,6 +25,10 @@ ANSWERS = (*EVENT_TYPES, "tariff", NO_TYPE, NOT_SURE)
 SEED = 20261225  # the same seed always draws the same headlines
 PER_TYPE = 50
 WITHOUT_TYPE = 100
+
+SAVE_ATTEMPTS = 30
+SECONDS_BETWEEN_ATTEMPTS = 0.1
+MIN_SECONDS_PER_HEADLINE = 1.0  # a faster answer is a double press, not a decision
 
 
 def clean_headline(text: str) -> str:
@@ -70,10 +75,21 @@ def load_hand_labels(path: Path = HAND_LABELS_FILE) -> dict[int, str]:
 
 
 def save_hand_labels(labels: dict[int, str], path: Path = HAND_LABELS_FILE) -> None:
-    """Save every answer. The old file is replaced only once the new one is complete."""
+    """Save every answer. The old file is replaced only once the new one is complete.
+
+    Windows briefly refuses the swap while another program, such as an editor or virus
+    scanner, is reading the file. So try for about three seconds before giving up.
+    """
     unfinished = path.with_suffix(".partial")
     pd.DataFrame(labels.items(), columns=["id", "answer"]).to_csv(unfinished, index=False)
-    unfinished.replace(path)
+    for attempt in range(1, SAVE_ATTEMPTS + 1):
+        try:
+            unfinished.replace(path)
+            return
+        except PermissionError:
+            if attempt == SAVE_ATTEMPTS:
+                raise
+            time.sleep(SECONDS_BETWEEN_ATTEMPTS)
 
 
 def score(rule_guesses: pd.DataFrame, labels: dict[int, str]) -> pd.DataFrame:

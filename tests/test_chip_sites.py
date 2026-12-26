@@ -1,12 +1,22 @@
+from datetime import date
+from io import BytesIO
 from pathlib import Path
 
 import pytest
+import streamlit as st
+from PIL import Image
 from streamlit.testing.v1 import AppTest
 
 from semiconductor_shock_monitor import dashboard, satellite
 from semiconductor_shock_monitor.chip_sites import load_chip_sites
 
 STUDY_TICKERS = {"TSM", "NVDA", "ASML", "AMD", "INTC", "MU", "AMAT", "LRCX"}
+
+
+@pytest.fixture(autouse=True)
+def forget_saved_images():
+    """Stop one test from reusing an image remembered by another."""
+    st.cache_data.clear()
 
 
 def test_every_study_company_is_on_the_map():
@@ -23,8 +33,23 @@ def test_impossible_latitude_is_rejected(tmp_path: Path):
         load_chip_sites(bad_file)
 
 
-def no_internet(latitude, longitude):
+def no_internet(*place):
     raise OSError("invented connection failure")
+
+
+def test_dashboard_compares_with_the_same_season_of_an_older_year(monkeypatch):
+    asked = []
+
+    def invented_photo(latitude, longitude, up_to=None):
+        asked.append(up_to)
+        png = BytesIO()
+        Image.new("RGB", (100, 100)).save(png, "PNG")
+        return satellite.SatelliteImage(up_to or date(2026, 10, 23), 0, png.getvalue())
+
+    monkeypatch.setattr(satellite, "find_latest_image", invented_photo)
+    app = AppTest.from_file(dashboard.__file__, default_timeout=60).run()
+    assert not app.exception
+    assert asked == [None, date(2020, 10, 23)]
 
 
 def test_dashboard_still_works_when_the_image_service_is_down(monkeypatch):

@@ -6,13 +6,13 @@ No account or key is needed.
 
 import json
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, timedelta
 from io import BytesIO
 from math import cos, radians
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFont
 
 SEARCH_URL = "https://planetarycomputer.microsoft.com/api/stac/v1/search"
 IMAGE_URL = "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox"
@@ -92,8 +92,36 @@ def site_cloud_percent(photo: dict, box: Box) -> float:
     return cloud_percent([round(value * 11 / 255) for value in grey.tobytes()])
 
 
-def find_latest_image(latitude: float, longitude: float) -> SatelliteImage | None:
+def same_day_in(year: int, day: date) -> date:
+    """Return the same day in another year, so both photos show the same season."""
+    if (day.month, day.day) == (2, 29):
+        day = day.replace(day=28)
+    return day.replace(year=year)
+
+
+def before_and_after(before: SatelliteImage, after: SatelliteImage, percent: int) -> Image.Image:
+    """Join two photos: `before` fills the left `percent` of the picture, `after` the rest."""
+    left, picture = (Image.open(BytesIO(photo.png)).convert("RGB") for photo in (before, after))
+    width, height = picture.size
+    edge = round(width * percent / 100)
+    picture.paste(left.crop((0, 0, edge, height)), (0, 0))
+    draw = ImageDraw.Draw(picture)
+    draw.rectangle((edge - 2, 0, edge + 1, height), fill="white")
+    font = ImageFont.load_default(size=22)
+    label = {"font": font, "fill": "white", "stroke_width": 3, "stroke_fill": "black"}
+    if percent >= 25:
+        draw.text((14, 12), f"{before.taken_on:%d %b %Y}", **label)
+    if percent <= 75:
+        draw.text((width - 14, 12), f"{after.taken_on:%d %b %Y}", anchor="ra", **label)
+    return picture
+
+
+def find_latest_image(
+    latitude: float, longitude: float, up_to: date | None = None
+) -> SatelliteImage | None:
     """Return the newest photo with a clear view of the site.
+
+    With `up_to`, look only at the year ending on that day.
 
     If none of the recent photos is clear, return the least cloudy of them.
     """
@@ -105,6 +133,8 @@ def find_latest_image(latitude: float, longitude: float) -> SatelliteImage | Non
         "sortby": [{"field": "datetime", "direction": "desc"}],
         "limit": 60,
     }
+    if up_to:
+        search["datetime"] = f"{up_to - timedelta(days=365)}T00:00:00Z/{up_to}T23:59:59Z"
     request = Request(
         SEARCH_URL,
         data=json.dumps(search).encode(),

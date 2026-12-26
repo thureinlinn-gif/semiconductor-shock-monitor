@@ -2,6 +2,8 @@ company,ticker,site,role,city,country,latitude,longitude
 TSMC,TSM,Fab 12 and headquarters,Chipmaking,Hsinchu,Taiwan,24.770,121.013
 TSMC,TSM,Fab 15,Chipmaking,Taichung,Taiwan,24.212,120.618
 TSMC,TSM,Fab 18,Chipmaking,Tainan,Taiwan,23.116,120.261
+TSMC,TSM,Arizona campus,Chipmaking,Phoenix,United States,33.775,-112.158
+TSMC,TSM,Kumamoto plant (JASM),Chipmaking,Kikuyo,Japan,32.886,130.843
 Intel,INTC,Ocotillo campus,Chipmaking,Chandler,United States,33.241,-111.885
 Intel,INTC,Ronler Acres campus,Chipmaking,Hillsboro,United States,45.545,-122.918
 Intel,INTC,Leixlip campus,Chipmaking,Leixlip,Ireland,53.374,-6.521

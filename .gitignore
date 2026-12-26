@@ -1,6 +1,9 @@
 # Downloaded data: large, and re-creatable with the scripts
 /data/
 
+# Half-written label files
+/labels/*.partial
+
 # Secrets such as API keys
 .env
 .env.*

@@ -1,5 +1,7 @@
 """Every headline here is INVENTED."""
 
+from pathlib import Path
+
 import pandas as pd
 import pytest
 from streamlit.testing.v1 import AppTest
@@ -50,6 +52,35 @@ def test_labels_survive_saving_and_loading(tmp_path):
     assert list(load_hand_labels(path).items()) == [(7, "tariff"), (2, NO_TYPE)]
 
 
+def test_saving_waits_when_windows_briefly_blocks_the_file(tmp_path, monkeypatch):
+    path, real_replace, tries = tmp_path / "labels.csv", Path.replace, []
+
+    def blocked_twice(self, target):
+        tries.append(1)
+        if len(tries) < 3:
+            raise PermissionError("invented block")
+        return real_replace(self, target)
+
+    monkeypatch.setattr(Path, "replace", blocked_twice)
+    monkeypatch.setattr(labelling, "SECONDS_BETWEEN_ATTEMPTS", 0)
+    save_hand_labels({1: "tariff"}, path)
+    assert load_hand_labels(path) == {1: "tariff"}
+
+
+def test_a_block_that_never_ends_keeps_the_old_answers(tmp_path, monkeypatch):
+    path = tmp_path / "labels.csv"
+    save_hand_labels({1: "tariff"}, path)
+
+    def always_blocked(self, target):
+        raise PermissionError("invented block")
+
+    monkeypatch.setattr(Path, "replace", always_blocked)
+    monkeypatch.setattr(labelling, "SECONDS_BETWEEN_ATTEMPTS", 0)
+    with pytest.raises(PermissionError):
+        save_hand_labels({1: "tariff", 2: NO_TYPE}, path)
+    assert load_hand_labels(path) == {1: "tariff"}
+
+
 def test_score_leaves_out_not_sure():
     guesses = pd.DataFrame({"id": [1, 2, 3], "rule_guess": ["demand news"] * 3})
     result = score(guesses, {1: "demand news", 2: NO_TYPE, 3: NOT_SURE}).set_index("rule_guess")
@@ -57,16 +88,29 @@ def test_score_leaves_out_not_sure():
 
 
 def test_page_saves_moves_on_and_undoes(tmp_path, monkeypatch):
-    headlines, answers = tmp_path / "headlines.csv", tmp_path / "answers.csv"
-    pd.DataFrame({"id": [1, 2], "headline": ["First <b>", "Second"]}).to_csv(headlines, index=False)
-    monkeypatch.setattr(labelling, "HEADLINES_FILE", headlines)
-    monkeypatch.setattr(labelling.load_hand_labels, "__defaults__", (answers,))
-    monkeypatch.setattr(labelling.save_hand_labels, "__defaults__", (answers,))
-    page = AppTest.from_file(label_page.__file__, default_timeout=20).run()
-    assert not page.exception
+    page, answers = open_page(tmp_path, monkeypatch, min_seconds=0)
     page.button(key="tariff").click().run()
     assert load_hand_labels(answers) == {1: "tariff"}
     page.button(key=NO_TYPE).click().run()
     assert "All done" in page.success[0].value
     page.button[0].click().run()  # only the undo button is left
     assert load_hand_labels(answers) == {1: "tariff"}
+
+
+def test_a_double_press_does_not_answer_the_next_headline(tmp_path, monkeypatch):
+    page, answers = open_page(tmp_path, monkeypatch, min_seconds=60)
+    page.button(key="tariff").click().run()
+    page.button(key="tariff").click().run()
+    assert load_hand_labels(answers) == {1: "tariff"}
+
+
+def open_page(tmp_path, monkeypatch, min_seconds):
+    headlines, answers = tmp_path / "headlines.csv", tmp_path / "answers.csv"
+    pd.DataFrame({"id": [1, 2], "headline": ["First <b>", "Second"]}).to_csv(headlines, index=False)
+    monkeypatch.setattr(labelling, "HEADLINES_FILE", headlines)
+    monkeypatch.setattr(labelling, "MIN_SECONDS_PER_HEADLINE", min_seconds)
+    monkeypatch.setattr(labelling.load_hand_labels, "__defaults__", (answers,))
+    monkeypatch.setattr(labelling.save_hand_labels, "__defaults__", (answers,))
+    page = AppTest.from_file(label_page.__file__, default_timeout=20).run()
+    assert not page.exception
+    return page, answers

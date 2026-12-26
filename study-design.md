@@ -125,6 +125,15 @@ Demand news appears only in the third question, because good and bad demand news
 
 A type needs at least 10 events in the test period to be tested. **Guess.** With fewer, show its events and make no claim. If three-day CARs vary by about 3.5%, 10 events can reliably detect only moves of about 3% or more, before the Holm correction. The 3.5% is a **Guess** to replace with the figure from random days in the tuning period.
 
+### Prediction check (extra, proposed)
+
+Can past reactions help predict the next one? This is an extra question, not a main result. It is not a trading strategy.
+
+- **What is predicted.** The average abnormal return of the eight stocks over days +1 to +5. Day 0 is left out because an event is confirmed only at that day's close.
+- **Prediction.** The average of the same figure for earlier events of the same type, using only events whose day +5 has already passed. At least 5 such events are needed. **Guess.**
+- **Simple guesses to beat.** Zero, and the average of all earlier events of any type.
+- **Score.** The average size of the miss across test-period events, with all three methods scored on the same events. If the prediction does not beat both simple guesses, the README says so.
+
 ### Checks fixed in advance
 
 All six are reported, whatever they show.

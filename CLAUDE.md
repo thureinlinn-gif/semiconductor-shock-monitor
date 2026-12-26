@@ -24,14 +24,14 @@ Current step: 6 (update this line when a step is done)
 3. Build the event-study maths on invented prices with a planted -5% shock, and recover it.
 4. Download daily prices for 2 Jan 2019 to 31 Dec 2022 only: TSM, NVDA, ASML, AMD, INTC, MU, AMAT, LRCX, SPY, SOXX, RSP.
 5. Download GDELT headlines for 23 Sep 2019 to 31 Dec 2022 only. Dry run first, one year at a time, saved locally.
-   - 5b. While step 5 downloads: show the latest available satellite image of each chip site. For illustration only; never used in the study.
+   - 5b. While step 5 downloads: show the latest available satellite image of each chip site, with a before-and-after slider. For illustration only; never used in the study.
 6. Sort headlines with keyword rules. I label about 350 by hand with dates and prices hidden.
 7. Turn bursts of headlines into dated events.
 8. **Lock the rules** by committing them to Git. Only I decide when this happens.
 9. Rehearse the full study on 2020 to 2022 to find bugs.
 10. Download the test period, run once, and report everything.
 11. Finish the dashboard and README.
-12. Extras: before and after satellite photos, a machine-learning classifier, supplier links from filings.
+12. Extras: the prediction check in `study-design.md`, a machine-learning classifier, supplier links from filings.
 
 ---
 

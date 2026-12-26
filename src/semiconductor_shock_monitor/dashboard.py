@@ -1,11 +1,22 @@
 """World map of chip sites. Run with: streamlit run src/semiconductor_shock_monitor/dashboard.py"""
 
+from datetime import date
+
 import pandas as pd
 import pydeck as pdk
 import streamlit as st
 
 from semiconductor_shock_monitor.chip_sites import ROLES, load_chip_sites
-from semiconductor_shock_monitor.satellite import SatelliteImage, find_latest_image
+from semiconductor_shock_monitor.satellite import (
+    SatelliteImage,
+    before_and_after,
+    find_latest_image,
+    same_day_in,
+)
+
+FIRST_SITE_SHOWN = "Arizona campus"  # empty desert in 2020, a huge factory now
+FIRST_PHOTO_YEAR = 2018
+DEFAULT_BEFORE_YEAR = 2020
 
 # These three colours stay distinguishable for colour-blind readers.
 ROLE_COLOURS = {
@@ -19,33 +30,48 @@ def hex_to_rgb(colour: str) -> list[int]:
     return [int(colour[i : i + 2], 16) for i in (1, 3, 5)]
 
 
-@st.cache_data(ttl="6h", show_spinner="Finding the latest clear image...")
-def cached_image(latitude: float, longitude: float) -> SatelliteImage | None:
+@st.cache_data(ttl="6h", show_spinner="Finding a clear image...")
+def cached_image(
+    latitude: float, longitude: float, up_to: date | None = None
+) -> SatelliteImage | None:
     """Remember each image for six hours, so the free service is not asked twice."""
-    return find_latest_image(latitude, longitude)
+    return find_latest_image(latitude, longitude, up_to)
 
 
-def show_satellite_image(sites: pd.DataFrame) -> None:
-    """Let the reader pick a site and see it from space."""
-    st.header("See a site from space")
+def show_satellite_images(sites: pd.DataFrame) -> None:
+    """Let the reader pick a site and slide between an older photo and the latest one."""
+    st.header("See a site change from space")
     names = sites["company"] + ": " + sites["site"] + ", " + sites["city"]
-    chosen = st.selectbox("Chip site", sites.index, format_func=names.get)
-    site = sites.loc[chosen]
+    start = sites["site"].tolist().index(FIRST_SITE_SHOWN)
+    site_column, year_column = st.columns([3, 1])
+    chosen = site_column.selectbox("Chip site", sites.index, index=start, format_func=names.get)
+    years = range(FIRST_PHOTO_YEAR, date.today().year)
+    year = year_column.selectbox("Compare with", years, index=years.index(DEFAULT_BEFORE_YEAR))
+    place = float(sites.loc[chosen, "latitude"]), float(sites.loc[chosen, "longitude"])
     try:
-        image = cached_image(float(site["latitude"]), float(site["longitude"]))
+        after = cached_image(*place)
+        before = cached_image(*place, same_day_in(year, after.taken_on)) if after else None
     except (OSError, ValueError, KeyError):
         st.warning("The free image service did not answer. Please try again later.")
         return
-    if image is None:
+    if after is None:
         st.info("No clear image was found for this site.")
         return
-    st.image(image.png, width=640, caption=f"{names[chosen]}, taken {image.taken_on:%d %b %Y}")
+    if before is None:
+        st.info("No older image was found for that year, so only the latest is shown.")
+        st.image(after.png, width=640, caption=f"{names[chosen]}, {after.taken_on:%d %b %Y}")
+        cloud = f"{after.cloud_percent:.0f}%"
+    else:
+        percent = st.slider("Slide between before and after", 0, 100, 50, format="%d%%", width=640)
+        st.image(before_and_after(before, after, percent), width=640, caption=names[chosen])
+        cloud = f"{before.cloud_percent:.0f}% (before) and {after.cloud_percent:.0f}% (after)"
     st.caption(
-        "Latest clear image found, not live. The view is about 4 km wide and each pixel covers "
-        f"about 10 metres. Cloud or its shadow covers about {image.cloud_percent:.0f}% of this view. "
-        "For illustration only; it plays no part in the study. "
-        f"Contains modified Copernicus Sentinel data {image.taken_on.year}, "
-        "from Microsoft Planetary Computer."
+        "Not live. The view is about 4 km wide and each pixel covers about 10 metres. "
+        f"Estimated cloud: {cloud}; thin cloud can be missed. "
+        "Photos show land and buildings, not how many chips are made. "
+        "For illustration only; they play no part in the study. "
+        f"Contains modified Copernicus Sentinel data {before.taken_on.year if before else ''} "
+        f"{after.taken_on.year}, from Microsoft Planetary Computer."
     )
 
 
@@ -92,7 +118,7 @@ def main() -> None:
         "Most locations were checked against OpenStreetMap."
     )
     st.dataframe(sites, hide_index=True)
-    show_satellite_image(sites)
+    show_satellite_images(sites)
 
 
 if __name__ == "__main__":

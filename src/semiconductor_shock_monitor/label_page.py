@@ -1,6 +1,7 @@
 """Hand-labelling page. Run with: streamlit run src/semiconductor_shock_monitor/label_page.py"""
 
 import html
+import time
 
 import pandas as pd
 import streamlit as st
@@ -8,6 +9,7 @@ import streamlit as st
 from semiconductor_shock_monitor.labelling import (
     ANSWERS,
     HEADLINES_FILE,
+    MIN_SECONDS_PER_HEADLINE,
     load_hand_labels,
     save_hand_labels,
 )
@@ -30,14 +32,26 @@ If two types fit, choose the one higher in this list. Do not look the story up.
 
 def record(headline_id: int, answer: str) -> None:
     """Save one answer straight away, so closing the page loses nothing."""
-    save_hand_labels(load_hand_labels() | {headline_id: answer})
+    if time.monotonic() - st.session_state.get("last_saved", float("-inf")) < MIN_SECONDS_PER_HEADLINE:
+        st.toast("That was very quick, so it was not saved. Please answer again.")
+        return
+    save(load_hand_labels() | {headline_id: answer})
+    st.session_state["last_saved"] = time.monotonic()
+
+
+def save(labels: dict[int, str]) -> None:
+    """Save the answers, or show a clear message if Windows keeps refusing."""
+    try:
+        save_hand_labels(labels)
+    except PermissionError:
+        st.toast("Not saved: another program is using the file. Close it, then answer again.")
 
 
 def undo() -> None:
     """Remove the most recent answer, so that headline is shown again."""
     labels = load_hand_labels()
     labels.popitem()
-    save_hand_labels(labels)
+    save(labels)
 
 
 def main() -> None:
