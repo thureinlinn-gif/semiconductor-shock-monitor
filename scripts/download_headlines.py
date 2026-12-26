@@ -78,6 +78,7 @@ def download(client: bigquery.Client, year: int) -> None:
     if sum(size_in_bytes(client, query) for query, _, _ in jobs) > FREE_BYTES_PER_MONTH:
         raise SystemExit("This year is larger than the free monthly limit. Nothing was downloaded.")
     for query, columns, path in jobs:
+        print(f"Downloading {path.name}. This can take several minutes...", flush=True)
         print(f"Saved {save_results(client, query, columns, path):,} rows to {path}")
     if not jobs:
         print(f"{year} is already saved.")
