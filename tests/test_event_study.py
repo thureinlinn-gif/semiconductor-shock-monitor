@@ -49,7 +49,7 @@ def test_no_shock_gives_about_zero_on_average():
 def test_estimation_window_stops_before_the_event_and_skips_earlier_events():
     rows = estimation_rows(EVENT)
     assert (rows[0], rows[-1], len(rows)) == (70, 189, 120)
-    assert set(rows) - set(estimation_rows(EVENT, (150,))) == {149, 150, 151}
+    assert set(rows) - set(estimation_rows(EVENT, (150,))) == {150}
 
 
 def test_too_little_history_is_rejected():

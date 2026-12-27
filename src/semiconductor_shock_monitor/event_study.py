@@ -19,7 +19,7 @@ def daily_returns(prices: pd.DataFrame) -> pd.DataFrame:
 def estimation_rows(event_row: int, earlier_event_rows: tuple[int, ...] = ()) -> list[int]:
     """Return the rows used to learn normal behaviour.
 
-    Days within one trading day of an earlier event are left out, because they are not normal.
+    Earlier event days are left out, because they are not normal.
     """
     first = event_row + ESTIMATION_FIRST_DAY
     last = event_row + ESTIMATION_LAST_DAY
@@ -28,7 +28,7 @@ def estimation_rows(event_row: int, earlier_event_rows: tuple[int, ...] = ()) ->
     return [
         row
         for row in range(first, last + 1)
-        if all(abs(row - earlier) > 1 for earlier in earlier_event_rows)
+        if row not in earlier_event_rows
     ]
 
 

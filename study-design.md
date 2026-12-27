@@ -45,17 +45,17 @@ Rules read English headlines only, ignore capital letters, and match whole words
 Four of the five types must first pass this filter.
 
 - **Counts:** `semiconductor*`, `chip`, `chips`, `chipmaker*`, `chipmaking`, `microchip*`, `DRAM`, `NAND`, `lithography`, `TSMC`, `Taiwan Semiconductor`, `Nvidia`, `ASML`, `AMD`, `Intel`, `Micron`, `Applied Materials`, `Lam Research`, `SMIC`
-- **Rejects:** `blue chip`, `bargaining chip`, `chip in`, `potato chip*`, `chocolate chip*`, `fish and chips`, `poker`, `casino`, `macular` (the other AMD), `intel official*`, `intel report`, `intel agenc*`, `intel on`, and `microchip*` with `dog`, `cat` or `pet`
+- **Rejects:** `blue chip*`, `blue-chip*`, `bargaining chip*`, `chip in`, `chip away`, `chips away`, `eat chips`, `eating chips`, `chip shop*`, `frozen chip*`, `apple chips`, `corn chip*`, `kale chip*`, `potato chip*`, `chocolate chip*`, `fish and chips`, `poker`, `casino`, `macular` (the other AMD), `intel official*`, `intel report`, `intel agenc*`, `intel on`, `intel investigation*`, `intel leader*`, `US intel`, `House intel`, `Senate intel`, `Russia bounty`, and `microchip*` with `dog`, `cat` or `pet`
 
 ### The five types
 
 | Type | Headline must contain | Left out or tagged |
 | --- | --- | --- |
-| Export restriction | Chip filter, plus `export control*`, `export curb*`, `export ban*`, `export restriction*`, `export licen*`, `entity list`, `blacklist*`, `sanction*`, `embargo*` or `chip ban`. Also `ban`, `bans`, `banned`, `curb*`, `restrict*` or `block*` together with `China`, `Chinese`, `Beijing`, `Huawei` or `Russia*` | Tagged as easing: `ease*`, `lift*`, `relax*`, `resume*`, `suspend*`, `rescind*`, `waive*` |
+| Export restriction | Chip filter, plus `export control*`, `export curb*`, `export ban*`, `export restriction*`, `export licen*`, `entity list`, `blacklist*`, `sanction*`, `embargo*` or `chip ban`. Also `ban`, `bans`, `banned`, `curb*`, `restrict*` or `block*` together with `China`, `Chinese`, `Beijing`, `Huawei` or `Russia*`, unless the headline has `takeover*` | Tagged as easing: `ease*`, `lift*`, `relax*`, `resume*`, `suspend*`, `rescind*`, `waive*` |
 | Military tension | `Taiwan` or `Taipei`, plus `military`, `drill*`, `warship*`, `warplane*`, `fighter jet*`, `missile*`, `invasion`, `invade*`, `blockade`, `incursion*`, `live-fire` or `air defense zone` | No chip filter, because these headlines rarely mention chips |
 | Supply disruption | Chip filter, plus `shortage*`, `outage*`, `halt*`, `shutdown*`, `disrupt*`, `factory fire`, `plant fire`, `blaze`, `earthquake`, `typhoon`, `drought`, `power cut*`, `blackout*`, `contaminat*`, `lockdown*` or `walkout*` | Tagged as easing: `shortage*` with `ease*`, `easing`, `ends` or `over` |
-| Subsidy or policy | Chip filter, plus `subsid*`, `CHIPS Act`, `chips bill`, `tax credit*`, `state aid`, `incentive*`, `industrial policy`, `federal funding` or `government funding` | `tariff*` goes to a separate list |
-| Demand news | Chip filter, plus `demand`, `orders`, `outlook`, `forecast*`, `glut`, `oversupply`, `inventor*`, `slump*` or `downturn` | Any headline that matches a type above, or contains `market` (mostly adverts for market reports) |
+| Subsidy or policy | Chip filter, plus `subsidy`, `subsidies`, `subsidis*`, `subsidiz*`, `CHIPS Act`, `chips bill`, `tax credit*`, `state aid`, `incentive*`, `industrial policy`, `federal funding` or `government funding` | `tariff*` goes to a separate list |
+| Demand news | Chip filter, plus `demand`, `orders`, `outlook`, `forecast*`, `glut`, `oversupply`, `inventor*`, `slump*` or `downturn` | Any headline that matches a type above, or contains `market`, `industry analysis`, `industry report`, `competitive landscape` or `CAGR` (mostly adverts for market reports) |
 
 A headline that matches several types takes the first match in the table’s order. **Guess.**
 
@@ -72,7 +72,7 @@ If the median is zero, use the smallest nonzero share from those 60 days. If the
 
 **Details fixed while building.** Copies are headlines that start the same way once capitals and punctuation are ignored. The 60-day median uses the last 60 days that were not excluded. An event is tagged as easing when more than half of its headlines are. Closes are taken as 4 pm New York time, so the few early closes are ignored.
 
-**First event list.** The tuning period gives 132 events: 40 demand news, 37 military tension, 26 export restriction, 15 supply disruption and 14 subsidy or policy. None is tagged as easing. No returns were used.
+**First event list.** The tuning period first gave 132 events. Claude read the main headlines behind each one and judged 13 to be clear mistakes, such as a helicopter crash and an appeal to eat French fries. Word mix-ups that could happen again were fixed (`subside` read as a subsidy, `chip away`, food, spy “intel” and company takeovers). One-off mistakes were left alone. The list now has 129 events: 40 demand news, 38 military tension, 22 export restriction, 15 supply disruption and 14 subsidy or policy. About 5 clear mistakes remain. None is tagged as easing. No returns were used.
 
 ### Checking the rules
 
@@ -88,7 +88,7 @@ The rules should also catch four known export actions from the tuning period: [M
 
 Each event gets one number per window: the average abnormal return of the eight stocks (TSM, NVDA, ASML, AMD, INTC, MU, AMAT, LRCX), equally weighted.
 
-**Expected return.** For each stock, fit a straight line of its daily return on SPY’s daily return. Use the 120 trading days from day -130 to day -11. **Guess** on the exact length. Skip days within one day of an earlier event, and require at least 80 days left.
+**Expected return.** For each stock, fit a straight line of its daily return on SPY’s daily return. Use the 120 trading days from day -130 to day -11. **Guess** on the exact length. Skip earlier event days of any type, and require at least 80 days left. (The first draft also skipped the day before and after each event. That left too few days for 106 of the 129 events, a problem found by counting dates alone.)
 
 **Abnormal return.** This is the actual return minus the return the line predicts. Adding it up over a window gives the cumulative abnormal return (CAR).
 
@@ -106,6 +106,8 @@ Each event gets one number per window: the average abnormal return of the eight 
 - For \[-1, +1\], if a different type fires within 2 trading days of an earlier event, keep the earlier one and log the later one.
 - For \[0, +5\], use only events with no other event within 5 trading days on either side.
 
+In the tuning period, \[-1, +1\] keeps 98 events: 29 military tension, 29 demand news, 15 export restriction, 13 supply disruption and 12 subsidy or policy. \[0, +5\] keeps only 27, and no geopolitical type reaches 10. The second result may therefore have too few events to test.
+
 ## Tests
 
 The random-date placebo is the main judge of whether a result is real. A standard t-test across events is reported beside it.
@@ -117,7 +119,7 @@ The random-date placebo is the main judge of whether a result is real. A standar
 3. Repeat 5,000 times with the random seed fixed at 20261225.
 4. The p-value is the share of random draws at least as far from the placebo average as the real result, counting the real result as one draw.
 
-Real event days stay in the pool. If event days are nothing special, they are as likely to be drawn as any other. Days without news data are excluded for both real and random dates.
+Random dates for one type are at least 6 trading days apart, the same gap as real events. They are not checked against other types. Real event days stay in the pool. If event days are nothing special, they are as likely to be drawn as any other. Days without news data are excluded for both real and random dates.
 
 As a check on the method, run the t-test on every random draw. About 5% should come out significant at the 5% level. A much higher share means the test is broken.
 
@@ -126,7 +128,7 @@ As a check on the method, run the t-test on every random draw. About 5% should c
 | Question | Test | Role |
 | --- | --- | --- |
 | Does each of the four geopolitical types move chip stocks? | Average CAR against placebo, two-sided, with a Holm correction for testing several types | Main |
-| Do the four types differ from each other? | Shuffle the type labels among events 5,000 times and compare the spread between averages | Main |
+| Do the four types differ from each other? | Shuffle the type labels among events 5,000 times and compare the spread between averages (squared distance from the overall average, weighted by number of events) | Main |
 | Are moves unusually large in either direction, including demand news? | Average size of CAR, ignoring sign, against placebo | Second |
 
 Demand news appears only in the third question, because good and bad demand news would cancel out in an average.

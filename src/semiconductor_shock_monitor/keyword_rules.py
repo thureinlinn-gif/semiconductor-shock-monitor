@@ -15,9 +15,11 @@ CHIP_WORDS = (
     "Applied Materials", "Lam Research", "SMIC",
 )
 NOT_CHIP_WORDS = (
-    "blue chip", "bargaining chip", "chip in", "potato chip*", "chocolate chip*",
+    "blue chip*", "blue-chip*", "bargaining chip*", "chip in", "chip away", "chips away", "potato chip*", "chocolate chip*",
     "fish and chips", "poker", "casino", "macular", "intel official*", "intel report",
-    "intel agenc*", "intel on",
+    "intel agenc*", "intel on", "intel investigation*", "intel leader*", "US intel", "House intel",
+    "Senate intel", "Russia bounty", "eat chips", "eating chips", "chip shop*", "frozen chip*",
+    "apple chips", "corn chip*", "kale chip*",
 )
 PETS = ("dog", "cat", "pet")
 
@@ -26,6 +28,7 @@ EXPORT_WORDS = (
     "entity list", "blacklist*", "sanction*", "embargo*", "chip ban",
 )
 LIMIT_WORDS = ("ban", "bans", "banned", "curb*", "restrict*", "block*")
+NOT_EXPORT_WORDS = ("takeover*",)  # blocking a company sale is not an export limit
 LIMITED_PLACES = ("China", "Chinese", "Beijing", "Huawei", "Russia*")
 EXPORT_EASING = ("ease*", "lift*", "relax*", "resume*", "suspend*", "rescind*", "waive*")
 
@@ -43,7 +46,7 @@ SUPPLY_WORDS = (
 SHORTAGE_EASING = ("ease*", "easing", "ends", "over")
 
 SUBSIDY_WORDS = (
-    "subsid*", "CHIPS Act", "chips bill", "tax credit*", "state aid", "incentive*",
+    "subsidy", "subsidies", "subsidis*", "subsidiz*", "CHIPS Act", "chips bill", "tax credit*", "state aid", "incentive*",
     "industrial policy", "federal funding", "government funding",
 )
 DEMAND_WORDS = (
@@ -51,7 +54,7 @@ DEMAND_WORDS = (
     "downturn",
 )
 # Adverts for market research reports nearly always contain this word.
-NOT_DEMAND_WORDS = ("market",)
+NOT_DEMAND_WORDS = ("market", "industry analysis", "industry report", "competitive landscape", "CAGR")
 
 
 @dataclass(frozen=True)
@@ -89,7 +92,11 @@ def classify(headline: str) -> Label | None:
     Chip tariffs get their own "tariff" label, outside the five study types.
     """
     chips = is_about_chips(headline)
-    limits_a_place = has_any(headline, LIMIT_WORDS) and has_any(headline, LIMITED_PLACES)
+    limits_a_place = (
+        has_any(headline, LIMIT_WORDS)
+        and has_any(headline, LIMITED_PLACES)
+        and not has_any(headline, NOT_EXPORT_WORDS)
+    )
     if chips and (has_any(headline, EXPORT_WORDS) or limits_a_place):
         return Label("export restriction", easing=has_any(headline, EXPORT_EASING))
     if has_any(headline, TAIWAN_WORDS) and has_any(headline, MILITARY_WORDS):
