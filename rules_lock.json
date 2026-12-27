@@ -1,0 +1,13 @@
+{
+  "locked_at_utc": "2026-12-27T23:00:25+00:00",
+  "files": {
+    "study-design.md": "303855e237d688d87680ba20296a424495d956b457d8d5e0570725e1f83f2583",
+    "outputs/events_2020_2022.csv": "7251ad6bf3266b9cdda5d54e48211eb1fd7f8cb4dedc2cbce5185df90efa57c0",
+    "src/semiconductor_shock_monitor/keyword_rules.py": "127878ee883a4c9d25b05b12f110e17cb2872fea0b9c19adf865ae8fcd526604",
+    "src/semiconductor_shock_monitor/labelling.py": "43b2c05f4efce857e79017298a28f081a4a75cc4e187a46a718c15f6c7a175ee",
+    "src/semiconductor_shock_monitor/news_events.py": "4d654a5b7addde00021c70926d31aa998c68f42055616cc1c9af2843148e1122",
+    "src/semiconductor_shock_monitor/event_study.py": "b52abe23f2d8222c83aec79adcdda3791f5fc2e0e6f0c491f758de18b3955073",
+    "src/semiconductor_shock_monitor/study.py": "cb6495c2ffbec66e1fdb578624f77a2afaab4bcc25c26ef67ab615bfc13343cc",
+    "src/semiconductor_shock_monitor/checks.py": "c5bea923815b08e1575aedd1d810d88069780ced82a4e58c8095e0e20715ba62"
+  }
+}
