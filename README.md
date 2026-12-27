@@ -2,7 +2,21 @@
 
 When geopolitical news hits the chip supply chain, do chip stocks move beyond the overall market, and does the type of news matter?
 
-**Status: in progress. There are no real results yet.** The event-study maths and the headline rules have been tested only on invented examples. The proposed study rules are in [study-design.md](study-design.md).
+**Status: in progress. The rules were locked on 27 December 2026. Only practice results exist so far; the final test on 2023 to 2026 has not been run.** The rules are in [study-design.md](study-design.md).
+
+## Practice results, 2020 to 2022
+
+These come from the same years used to build the rules, so they are a rehearsal and not evidence. Each number is the average move of eight chip stocks beyond what the market explains, from the day before the event to the day after.
+
+| News type | Events | Average move | p-value after allowing for four tests |
+| --- | --- | --- | --- |
+| Export restriction | 15 | -1.6% | 0.03 |
+| Military tension | 29 | +0.2% | 1.00 |
+| Supply disruption | 13 | -0.6% | 1.00 |
+| Subsidy or policy | 12 | -0.1% | 1.00 |
+| Demand news (comparison only) | 29 | -0.8% | not tested |
+
+Only export restrictions stand out from random dates. That result is fragile: in 2 of the 12 double-checks run so far (leaving out AMD, or using RSP as the market) the p-value rises just above 0.05. The test of whether the types differ from each other found no clear difference (p = 0.16).
 
 ## Method in brief
 
@@ -22,7 +36,8 @@ Rules are set on 2020 to 2022 news, locked, and then tested once on later data.
 - [ ] Headline rules checked against 350 AI-labelled headlines (four of five types meet the 80% target; demand news reached 75% on new headlines; my own check did not confirm the labels)
 - [x] News bursts turned into 129 dated events for 2020 to 2022
 - [x] Full study code and five of six double-checks, tested on invented prices only (the earnings-date check is not built yet)
-- [ ] Rules locked, then tested once on 2023 to 2026
+- [x] Rules locked, then a practice run on 2020 to 2022
+- [ ] One final test on 2023 to November 2026
 
 ## Set up
 
