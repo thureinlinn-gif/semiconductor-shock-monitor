@@ -36,9 +36,12 @@ def clean_events(events: pd.DataFrame, window: tuple[int, int]) -> pd.DataFrame:
 
 def car_by_day(
     returns: pd.DataFrame, market: str, rows: list[int], window: tuple[int, int],
-    event_rows: tuple[int, ...],
+    event_rows: tuple[int, ...], use_alpha: bool = True,
 ) -> pd.Series:
-    """Return the eight-stock average CAR as if each of `rows` were an event day."""
+    """Return the eight-stock average CAR as if each of `rows` were an event day.
+
+    With `use_alpha` off, a stock's usual daily drift is not counted as expected return.
+    """
     market_returns = returns[market].to_numpy()
     stocks = returns.drop(columns=market).to_numpy()
     result = {}
@@ -50,7 +53,7 @@ def car_by_day(
             raise ValueError("The event window runs past the data.")
         beta, alpha = np.polyfit(market_returns[normal], stocks[normal], deg=1)
         days = np.arange(row + window[0], row + window[1] + 1)
-        expected = alpha + np.outer(market_returns[days], beta)
+        expected = alpha * use_alpha + np.outer(market_returns[days], beta)
         result[row] = (stocks[days] - expected).sum(axis=0).mean()
     cars = pd.Series(result, dtype=float)
     if cars.isna().any():
@@ -66,7 +69,7 @@ def draw_random_rows(
         chosen = []
         for quarter, count in per_quarter.items():
             picked = 0
-            for row in random.permutation(pool[quarter]):
+            for row in random.permutation(pool.get(quarter, np.array([], dtype=int))):
                 if picked == count:
                     break
                 if all(abs(row - other) >= MIN_DAYS_BETWEEN for other in chosen):
@@ -80,12 +83,12 @@ def draw_random_rows(
 
 
 def placebo_draws(
-    event_rows: list[int], quarters: pd.Series, draws: int = DRAWS, seed: int = SEED
+    event_quarters: pd.Series, quarters: pd.Series, draws: int = DRAWS, seed: int = SEED
 ) -> np.ndarray:
     """Return one line of random rows per draw. `quarters` gives the quarter of each usable row."""
     random = np.random.default_rng(seed)
     pool = {quarter: rows.to_numpy() for quarter, rows in quarters.index.to_series().groupby(quarters)}
-    per_quarter = quarters.loc[event_rows].value_counts(sort=False).to_dict()
+    per_quarter = event_quarters.value_counts(sort=False).to_dict()
     return np.array([draw_random_rows(per_quarter, pool, random) for _ in range(draws)])
 
 
@@ -136,18 +139,27 @@ def types_differ_p_value(
 def run_study(
     returns: pd.DataFrame, market: str, events: pd.DataFrame, quarters: pd.Series,
     window: tuple[int, int] = MAIN_WINDOW, draws: int = DRAWS, compared_only: str = "demand news",
+    use_alpha: bool = True, days_from_events: int = 0, skipped_rows: frozenset[int] = frozenset(),
 ) -> tuple[pd.DataFrame, float | None]:
-    """Return one line per type, and the p-value for whether the geopolitical types differ."""
+    """Return one line per type, and the p-value for whether the geopolitical types differ.
+
+    `days_from_events` draws random days only from days further than that from any event.
+    `skipped_rows` leaves a stretch of days, such as the COVID crash, out of the comparison.
+    """
     all_event_rows = tuple(events["row"])
     clean = clean_events(events, window)
-    cars = car_by_day(returns, market, list(quarters.index), window, all_event_rows)
+    clean = clean[~clean["row"].isin(skipped_rows)]
+    cars = car_by_day(returns, market, list(quarters.index), window, all_event_rows, use_alpha)
+    pool = quarters[~quarters.index.isin(skipped_rows)]
+    if days_from_events:
+        pool = pool[[min(abs(day - row) for row in all_event_rows) > days_from_events for day in pool.index]]
     lines = []
     for event_type, group in clean.groupby("event_type"):
         rows = group["row"].tolist()
         real = cars.loc[rows].to_numpy()
         line = {"event_type": event_type, "events": len(rows), "average_car": real.mean()}
         if len(rows) >= MIN_EVENTS:
-            random_cars = cars.to_numpy()[cars.index.get_indexer(placebo_draws(rows, quarters, draws).ravel())]
+            random_cars = cars.to_numpy()[cars.index.get_indexer(placebo_draws(quarters.loc[rows], pool, draws).ravel())]
             random_cars = random_cars.reshape(draws, len(rows))
             line["size_p"] = placebo_p_value(np.abs(real).mean(), np.abs(random_cars).mean(axis=1))
             if event_type != compared_only:

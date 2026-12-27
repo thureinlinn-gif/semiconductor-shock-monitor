@@ -146,21 +146,21 @@ Can past reactions help predict the next one? This is an extra question, not a m
 
 ### Checks fixed in advance
 
-All six are reported, whatever they show.
+All six are reported for \[-1, +1\], whatever they show. A check that cannot run is reported as such.
 
 - Leave out each stock in turn.
 - Leave out February to April 2020, the COVID crash.
 - Set each stock’s average outperformance (alpha) to zero. A long rally before an event can make the expected return too high.
 - Replace SPY with RSP, the equal-weight S&P 500 fund, because Nvidia is itself a large part of SPY.
 - Leave out a stock when its own earnings fall inside the window.
-- Draw random dates only from days more than 5 trading days from any real event.
+- Draw random dates only from days more than 1 trading day from any real event. (The first draft said 5, but only 60 of 707 days qualified. This was found with real event dates and invented prices.)
 
 ## Rules against look-ahead
 
 Returns never choose a rule, even in the tuning period. Word lists and spike thresholds are judged only on headline labels and event counts.
 
 1. Pull tuning-period headlines. Adjust the rules using labels alone.
-2. Commit the word lists, thresholds, windows and tests to the repository, with a date. This is the lock.
+2. Commit the word lists, thresholds, windows and tests to the repository, with a date. This is the lock. `scripts/lock_rules.py` records the time and a fingerprint of each rule file, and the code refuses to calculate real results without it.
 3. Calculate tuning-period returns to find bugs and measure normal variation. A bug fix is allowed and logged. A rule change is not.
 4. Pull test-period headlines and prices. Run once and report everything.
 5. Any later change is labeled exploratory in the README and does not replace the main result.

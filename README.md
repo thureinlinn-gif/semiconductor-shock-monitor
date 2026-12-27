@@ -21,7 +21,7 @@ Rules are set on 2020 to 2022 news, locked, and then tested once on later data.
 - [x] News headlines for 2019 to 2022, about 517,000 of them
 - [ ] Headline rules checked against 350 AI-labelled headlines (four of five types meet the 80% target; demand news reached 75% on new headlines; my own check did not confirm the labels)
 - [x] News bursts turned into 129 dated events for 2020 to 2022
-- [x] Full study code, tested on invented prices only
+- [x] Full study code and five of six double-checks, tested on invented prices only (the earnings-date check is not built yet)
 - [ ] Rules locked, then tested once on 2023 to 2026
 
 ## Set up
@@ -44,6 +44,9 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m streamlit run src\semiconductor_shock_monitor\label_page.py   # label headlines
 .\.venv\Scripts\python.exe scripts\find_events.py                    # build the event list
 .\.venv\Scripts\python.exe scripts\rehearse_on_invented_prices.py       # full study, invented prices
+.\.venv\Scripts\python.exe scripts\rehearse_real_dates.py                # real event dates, invented prices
+.\.venv\Scripts\python.exe scripts\lock_rules.py                         # lock the rules, once
+.\.venv\Scripts\python.exe scripts\run_practice_study.py                 # real 2020 to 2022 prices, only after the lock
 .\.venv\Scripts\python.exe scripts\score_labels.py                   # score the rules
 ```
 

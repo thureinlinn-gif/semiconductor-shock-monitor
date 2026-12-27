@@ -33,10 +33,10 @@ def test_fast_version_matches_the_simple_maths(window):
 
 def test_random_days_match_the_quarters_and_keep_their_distance():
     quarters = pd.Series(["q1"] * 60 + ["q2"] * 60, index=range(100, 220))
-    draws = placebo_draws([105, 120, 190], quarters, draws=200)
+    draws = placebo_draws(quarters.loc[[105, 120, 190]], quarters, draws=200)
     assert ((draws < 160).sum(axis=1) == 2).all()
     assert (np.diff(np.sort(draws, axis=1), axis=1) >= 6).all()
-    assert (draws == placebo_draws([105, 120, 190], quarters, draws=200)).all()
+    assert (draws == placebo_draws(quarters.loc[[105, 120, 190]], quarters, draws=200)).all()
 
 
 def test_p_value_counts_the_real_result_as_one_draw():
