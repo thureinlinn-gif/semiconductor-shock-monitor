@@ -25,7 +25,7 @@ dev = ["pytest==9.2.0"] # runs the tests
 where = ["src"]
 
 [tool.setuptools.package-data]
-semiconductor_shock_monitor = ["reference/*.csv"]
+semiconductor_shock_monitor = ["reference/*.csv", "reference/*.html"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -14,6 +14,10 @@ Full study rules are in `study-design.md`. They are a proposal until I say they 
 ## How to teach me
 I am a beginner in finance. Explain each new term in plain English before you use it, with a small $100 example when it helps. Do one step at a time, then stop and let me ask questions.
 
+## Two focuses
+1. **The study:** do chip stocks react to geopolitical news?
+2. **The globe:** an interactive 3D map of chip plants and news. Live news may be added only after the final test (step 10) has been run.
+
 ## Build order
 This order replaces the weekly milestones further down where they differ.
 

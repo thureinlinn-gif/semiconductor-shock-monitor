@@ -29,7 +29,7 @@ Rules are set on 2020 to 2022 news, locked, and then tested once on later data.
 
 ## Progress
 
-- [x] World map of chip sites, with a before-and-after satellite slider for each
+- [x] Interactive globe of 38 chip sites with a news event list, plus a before-and-after satellite slider for each site
 - [x] Event-study maths, tested by finding a -5% shock planted in invented prices
 - [x] Daily prices for 2019 to 2022
 - [x] News headlines for 2019 to 2022, about 517,000 of them
@@ -69,7 +69,7 @@ In Git Bash, use `/` instead of `\`.
 
 ## Limitations so far
 
-- The map is a hand-made selection with approximate locations.
+- The globe is a hand-made selection with approximate locations. It is not live, and it needs internet access for its map.
 - Satellite images are recent, mostly clear ones, not live. They cannot show how many chips a plant makes, and play no part in the study.
 - GDELT has gaps. The proposed rules leave out 39 trading days, mostly in October and November 2020.
 - Keyword rules miss some headlines and mislabel others. The labels used to measure this came from an AI (Claude), not a person. No person has confirmed them: my own check of 5 headlines agreed on 0 of the 3 I was sure about, and I seem to have misread the categories.

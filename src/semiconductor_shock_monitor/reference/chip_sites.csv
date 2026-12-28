@@ -18,3 +18,22 @@ Applied Materials,AMAT,Headquarters,Equipment,Santa Clara,United States,37.373,-
 Lam Research,LRCX,Headquarters,Equipment,Fremont,United States,37.489,-121.957
 NVIDIA,NVDA,Headquarters,Chip design,Santa Clara,United States,37.371,-121.963
 AMD,AMD,Headquarters,Chip design,Santa Clara,United States,37.383,-121.970
+TSMC,TSM,Fab 16,Chipmaking,Nanjing,China,31.976,118.534
+TSMC,TSM,TSMC Washington,Chipmaking,Camas,United States,45.620,-122.456
+Intel,INTC,Kiryat Gat plant,Chipmaking,Kiryat Gat,Israel,31.595,34.790
+Micron,MU,Taichung plant,Chipmaking,Taichung,Taiwan,24.317,120.727
+Micron,MU,Manassas plant,Chipmaking,Manassas,United States,38.748,-77.505
+Samsung,Not in study,Hwaseong campus,Chipmaking,Hwaseong,South Korea,37.219,127.066
+Samsung,Not in study,Austin plant,Chipmaking,Austin,United States,30.375,-97.638
+Samsung,Not in study,Xi'an plant,Chipmaking,Xi'an,China,34.107,108.796
+SK Hynix,Not in study,Wuxi plant,Chipmaking,Wuxi,China,31.544,120.390
+Kioxia,Not in study,Yokkaichi plant,Chipmaking,Yokkaichi,Japan,35.020,136.612
+Rapidus,Not in study,Chitose plant (listed as under construction),Chipmaking,Chitose,Japan,42.787,141.707
+GlobalFoundries,Not in study,Fab 1,Chipmaking,Dresden,Germany,51.126,13.717
+Infineon,Not in study,Dresden plant,Chipmaking,Dresden,Germany,51.104,13.776
+Infineon,Not in study,Villach plant,Chipmaking,Villach,Austria,46.596,13.858
+STMicroelectronics,Not in study,Crolles plant,Chipmaking,Crolles,France,45.269,5.881
+NXP,Not in study,Nijmegen plant,Chipmaking,Nijmegen,Netherlands,51.824,5.820
+Texas Instruments,Not in study,Sherman plant,Chipmaking,Sherman,United States,33.565,-96.608
+Tokyo Electron,Not in study,Yamanashi site,Equipment,Nirasaki,Japan,35.724,138.435
+Zeiss SMT,Not in study,Headquarters,Equipment,Oberkochen,Germany,48.764,10.104

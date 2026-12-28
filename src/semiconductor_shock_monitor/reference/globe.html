@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@__VERSION__/dist/maplibre-gl.css" integrity="__CSS_SRI__" crossorigin="anonymous">
+<script src="https://unpkg.com/maplibre-gl@__VERSION__/dist/maplibre-gl.js" integrity="__JS_SRI__" crossorigin="anonymous"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100vh; display: flex; background: #0b0d10; color: #e8eaed; font: 14px system-ui, sans-serif; }
+  #map { flex: 1; min-width: 0; position: relative; }
+  #panel { width: 330px; display: flex; flex-direction: column; background: #14171b; border-left: 1px solid #2a2f36; }
+  #panel h2 { font-size: 17px; margin: 14px 14px 2px; }
+  .note { color: #a9b0b8; font-size: 12px; margin: 0 14px 10px; line-height: 1.4; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 10px; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  .chips button { font-size: 12px; background: #1d2127; border: 1px solid #3a414a; border-radius: 14px; padding: 4px 10px; }
+  .chips button[aria-pressed="true"] { background: #e8eaed; color: #14171b; }
+  #feed { overflow-y: auto; flex: 1; margin: 0; padding: 0 14px 14px; list-style: none; }
+  #feed li { border-top: 1px solid #2a2f36; padding: 10px 0; }
+  #feed .meta { color: #a9b0b8; font-size: 12px; margin-bottom: 3px; }
+  #feed button { background: none; border: 0; padding: 4px 0 0; font-size: 12px; text-decoration: underline; }
+  #legend { position: absolute; z-index: 2; left: 12px; top: 12px; display: flex; flex-direction: column; gap: 6px; }
+  #legend button { display: flex; align-items: center; gap: 8px; background: #14171bdd; border: 1px solid #3a414a; border-radius: 6px; padding: 5px 10px; }
+  #legend button[aria-pressed="false"] { opacity: .45; }
+  #legend i { width: 11px; height: 11px; border-radius: 50%; }
+  #problem { display: none; position: absolute; z-index: 3; inset: 40% 10% auto; text-align: center; }
+  .maplibregl-popup-content { background: #14171b; color: #e8eaed; border: 1px solid #3a414a; }
+  .maplibregl-popup-content b { display: block; margin-bottom: 3px; }
+  .maplibregl-popup-close-button { color: #e8eaed; font-size: 18px; }
+  .maplibregl-popup-tip { display: none; }
+  @media (max-width: 720px) { body { flex-direction: column; } #panel { width: 100%; height: 42%; border: 0; } }
+</style>
+</head>
+<body>
+<div id="map"><div id="legend"></div><p id="problem">The globe could not load. The table below has the same sites.</p></div>
+<aside id="panel">
+  <h2>News events</h2>
+  <p class="note" id="count"></p>
+  <div class="chips" id="types"></div>
+  <ul id="feed"></ul>
+</aside>
+<script>
+const DATA = __DATA__;
+const fail = () => { document.getElementById("problem").style.display = "block"; };
+const make = (tag, text, parent) => {
+  const item = document.createElement(tag);
+  item.textContent = text;  // plain text only, so a headline can never run as code
+  if (parent) parent.append(item);
+  return item;
+};
+
+// The list of news events
+let chosen = "All";
+let goToStrait = () => {};
+function drawFeed() {
+  const shown = DATA.events.filter(e => chosen === "All" || e.type === chosen);
+  document.getElementById("count").textContent = `${shown.length} events, ${DATA.period}. Not live. Some are mistakes made by the keyword rules.`;
+  const feed = document.getElementById("feed");
+  feed.replaceChildren();
+  for (const e of shown) {
+    const row = make("li", "", feed);
+    make("div", `${e.day} · ${e.type} · ${e.sites} news sites`, row).className = "meta";
+    make("div", e.headline, row);
+    if (e.type === "Military tension") make("button", "Show Taiwan Strait", row).onclick = () => goToStrait();
+  }
+  feed.scrollTop = 0;
+}
+for (const type of ["All", ...new Set(DATA.events.map(e => e.type))]) {
+  const button = make("button", type, document.getElementById("types"));
+  button.setAttribute("aria-pressed", type === chosen);
+  button.onclick = () => {
+    chosen = type;
+    for (const other of document.querySelectorAll("#types button")) other.setAttribute("aria-pressed", other === button);
+    drawFeed();
+  };
+}
+drawFeed();
+
+// The globe
+try {
+  const start = { center: [118, 28], zoom: 1.7 };
+  const map = new maplibregl.Map({ container: "map", style: "https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json", ...start });
+  // The page may still be growing to its full size, so keep the globe fitted to its box.
+  new ResizeObserver(() => requestAnimationFrame(() => map.resize())).observe(document.getElementById("map"));
+  map.addControl(new maplibregl.NavigationControl(), "top-right");
+  map.addControl(new maplibregl.ScaleControl(), "bottom-right");
+  const popup = (place, title, lines) => {
+    const box = document.createElement("div");
+    make("b", title, box);
+    for (const line of lines) make("div", line, box);
+    new maplibregl.Popup({ maxWidth: "260px" }).setLngLat(place).setDOMContent(box).addTo(map);
+  };
+  const strait = [119.5, 24.3];
+  goToStrait = () => {
+    map.flyTo({ center: strait, zoom: 4.5 });
+    popup(strait, "Taiwan Strait", [`${DATA.straitEvents} military tension events around Taiwan, ${DATA.period}`]);
+  };
+  map.on("load", () => {
+    map.setProjection({ type: "globe" });
+    const point = (place, properties) => ({ type: "Feature", geometry: { type: "Point", coordinates: place }, properties });
+    map.addSource("strait", { type: "geojson", data: point(strait, {}) });
+    map.addLayer({ id: "strait", type: "circle", source: "strait", paint: {
+      "circle-radius": 20, "circle-color": "#ffcf4d", "circle-opacity": .18, "circle-stroke-color": "#ffcf4d", "circle-stroke-width": 1.5 } });
+    map.addSource("sites", { type: "geojson", data: { type: "FeatureCollection",
+      features: DATA.sites.map(s => point([s.longitude, s.latitude], s)) } });
+    const colour = ["match", ["get", "role"], ...Object.entries(DATA.colours).flat(), "#fff"];
+    map.addLayer({ id: "sites", type: "circle", source: "sites", paint: {
+      "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 5, 6, 9], "circle-color": colour,
+      "circle-stroke-color": "#0b0d10", "circle-stroke-width": 1.5 } });
+    map.addLayer({ id: "names", type: "symbol", source: "sites", minzoom: 3, layout: {
+      "text-field": ["concat", ["get", "company"], "\n", ["get", "city"]], "text-size": 11,
+      "text-font": ["Open Sans Regular"], "text-offset": [0, 1], "text-anchor": "top" },
+      paint: { "text-color": "#e8eaed", "text-halo-color": "#0b0d10", "text-halo-width": 1.5 } });
+    map.on("click", event => {
+      const hit = map.queryRenderedFeatures(event.point, { layers: ["sites", "strait"] })[0];
+      if (!hit) return;
+      if (hit.layer.id === "strait") return goToStrait();
+      const s = hit.properties;
+      popup(hit.geometry.coordinates, `${s.company}: ${s.site}`, [`${s.city}, ${s.country}`, s.role,
+        s.ticker === "Not in study" ? "Not one of the eight study stocks" : `Study stock: ${s.ticker}`]);
+    });
+    for (const layer of ["sites", "strait"]) {
+      map.on("mouseenter", layer, () => { map.getCanvas().style.cursor = "pointer"; });
+      map.on("mouseleave", layer, () => { map.getCanvas().style.cursor = ""; });
+    }
+    const on = new Set(Object.keys(DATA.colours));
+    for (const [role, shade] of Object.entries(DATA.colours)) {
+      const button = document.createElement("button");
+      make("i", "", button).style.background = shade;
+      make("span", role, button);
+      button.setAttribute("aria-pressed", true);
+      button.onclick = () => {
+        on.has(role) ? on.delete(role) : on.add(role);
+        button.setAttribute("aria-pressed", on.has(role));
+        for (const layer of ["sites", "names"]) map.setFilter(layer, ["in", ["get", "role"], ["literal", [...on]]]);
+      };
+      document.getElementById("legend").append(button);
+    }
+  });
+} catch (problem) { fail(); }
+</script>
+</body>
+</html>
