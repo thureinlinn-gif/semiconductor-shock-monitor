@@ -35,7 +35,7 @@ Rules are set on 2020 to 2022 news, locked, and then tested once on later data.
 - [x] Event-study maths, tested by finding a -5% shock planted in invented prices
 - [x] Daily prices for 2019 to 2022
 - [x] News headlines for 2019 to 2022, about 517,000 of them
-- [ ] Headline rules checked against 350 AI-labelled headlines (four of five types meet the 80% target; demand news reached 75% on new headlines; my own check did not confirm the labels)
+- [ ] Headline rules checked against 350 machine-labelled headlines (four of five types meet the 80% target; demand news reached 75% on new headlines; my own check did not confirm the labels)
 - [x] News bursts turned into 129 dated events for 2020 to 2022
 - [x] Full study code and five of six double-checks, tested on invented prices only (the earnings-date check is not built yet)
 - [x] Rules locked, then a practice run on 2020 to 2022
@@ -74,8 +74,8 @@ In Git Bash, use `/` instead of `\`.
 - The globe is a hand-made selection with approximate locations. It is not live, and it needs internet access for its map.
 - Satellite images are recent, mostly clear ones, not live. They cannot show how many chips a plant makes, and play no part in the study.
 - GDELT has gaps. The proposed rules leave out 39 trading days, mostly in October and November 2020.
-- Keyword rules miss some headlines and mislabel others. The labels used to measure this came from an AI (Claude), not a person. No person has confirmed them: my own check of 5 headlines agreed on 0 of the 3 I was sure about, and I seem to have misread the categories.
-- Some events are mistakes. About 5 of the 129 clearly are, by an AI review. One military tension event is a helicopter crash.
+- Keyword rules miss some headlines and mislabel others. The labels used to measure this were made by an automated tool, not a person. No person has confirmed them: my own check of 5 headlines agreed on 0 of the 3 I was sure about, and I seem to have misread the categories.
+- Some events are mistakes. About 5 of the 129 clearly are, by an automated review. One military tension event is a helicopter crash.
 - The longer window, [0, +5], keeps only 27 events, probably too few to test each type.
 - Demand news is the weakest type, at 75% correct on new headlines.
 - The eight stocks are large survivors chosen with hindsight, so they do not represent the whole industry.
@@ -86,5 +86,5 @@ In Git Bash, use `/` instead of `\`.
 
 - The first demand news rule was right only 35% of the time, because it mistook adverts for market reports for news. Rejecting headlines with the word "market" raised that to 75% on new headlines, still below the 80% target.
 - The first plan skipped the days around every earlier event when learning normal behaviour. That left too few days for 106 of 129 events, so now only the event days themselves are skipped.
-- The first event list had 13 clear mistakes out of 132, by an AI review. Shared word mix-ups were fixed.
-- My first attempt at labelling headlines by hand was unreliable, so AI labels are used instead.
+- The first event list had 13 clear mistakes out of 132, by an automated review. Shared word mix-ups were fixed.
+- My first attempt at labelling headlines by hand was unreliable, so machine-made labels are used instead.
