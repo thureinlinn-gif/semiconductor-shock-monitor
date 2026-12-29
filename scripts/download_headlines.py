@@ -1,6 +1,7 @@
 """Check the size of the GDELT news search, then download one year at a time.
 
 Size check only (free):  python scripts/download_headlines.py --project YOUR_PROJECT_ID
+Final test size check:   python scripts/download_headlines.py --project YOUR_PROJECT_ID --final-test
 Download one year:       python scripts/download_headlines.py --project YOUR_PROJECT_ID --download 2019
 """
 
@@ -16,6 +17,7 @@ from semiconductor_shock_monitor.headlines import (
     COUNT_COLUMNS,
     DOWNLOAD_PATTERN,
     HEADLINE_COLUMNS,
+    TEST_YEARS,
     YEARS,
     count_query,
     headline_query,
@@ -57,10 +59,10 @@ def save_results(client: bigquery.Client, query: str, columns: tuple[str, ...], 
     return count
 
 
-def show_sizes(client: bigquery.Client) -> None:
+def show_sizes(client: bigquery.Client, years: tuple[int, ...] = YEARS) -> None:
     """Print how much each year would read. Nothing is downloaded."""
     total = 0
-    for year in YEARS:
+    for year in years:
         size = sum(size_in_bytes(client, build(year)) for build in (headline_query, count_query))
         total += size
         print(f"{year}: {size / GIB:,.0f} GiB")
@@ -88,7 +90,8 @@ def main() -> None:
     """Sign in through the browser, then check sizes or download one year."""
     parser = argparse.ArgumentParser(description="Check or download GDELT headlines.")
     parser.add_argument("--project", required=True, help="your Google Cloud project ID")
-    parser.add_argument("--download", type=int, choices=YEARS, help="download this one year")
+    parser.add_argument("--download", type=int, choices=YEARS + TEST_YEARS, help="download this one year")
+    parser.add_argument("--final-test", action="store_true", help="check the size of the test years")
     options = parser.parse_args()
 
     login, _ = pydata_google_auth.default(["https://www.googleapis.com/auth/bigquery"])
@@ -96,7 +99,7 @@ def main() -> None:
     if options.download:
         download(client, options.download)
     else:
-        show_sizes(client)
+        show_sizes(client, TEST_YEARS if options.final_test else YEARS)
 
 
 if __name__ == "__main__":

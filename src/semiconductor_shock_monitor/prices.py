@@ -2,18 +2,21 @@
 
 import pandas as pd
 
-from semiconductor_shock_monitor.study_dates import PRICE_START, is_before_test_period
+from semiconductor_shock_monitor.study_dates import LAST_PRICE_DAY, PRICE_START, is_before_test_period
 
 STOCKS = ("TSM", "NVDA", "ASML", "AMD", "INTC", "MU", "AMAT", "LRCX")
 FUNDS = ("SPY", "SOXX", "RSP")
 TICKERS = STOCKS + FUNDS
 
 
-def check_prices(prices: pd.DataFrame) -> None:
-    """Raise ValueError if the table is incomplete or includes a test-period date."""
+def check_prices(prices: pd.DataFrame, final_test: bool = False) -> None:
+    """Raise ValueError if the table is incomplete or includes a date it should not."""
     if prices.empty:
         raise ValueError("The price table is empty.")
-    if not is_before_test_period(prices.index.max().date()):
+    if final_test:
+        if prices.index.max().date() != LAST_PRICE_DAY:
+            raise ValueError(f"The final price table must end on {LAST_PRICE_DAY}.")
+    elif not is_before_test_period(prices.index.max().date()):
         raise ValueError("The price table contains dates from the locked test period.")
     if prices.index.min().date() < PRICE_START:
         raise ValueError("The price table starts too early.")
