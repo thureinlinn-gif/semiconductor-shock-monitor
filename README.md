@@ -35,7 +35,7 @@ Rules are set on 2020 to 2022 news, locked, and then tested once on later data.
 
 ## Progress
 
-- [x] Interactive globe of 38 chip sites with a news event list for 2020 to November 2026, plus a before-and-after satellite slider for each site
+- [x] Interactive globe of 38 chip sites with a news event list for 2020 to November 2026, plus before-and-after satellite photos when you click a site
 - [x] Event-study maths, tested by finding a -5% shock planted in invented prices
 - [x] Daily prices for 2019 to 8 December 2026
 - [x] News headlines for September 2019 to November 2026, about 1.4 million of them
@@ -63,6 +63,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe scripts\demo_planted_shock.py               # maths on invented prices
 .\.venv\Scripts\python.exe scripts\download_prices.py                  # 2019 to 2022 prices
 .\.venv\Scripts\python.exe -m streamlit run src\semiconductor_shock_monitor\dashboard.py
+.\.venv\Scripts\python.exe scripts\choose_site_photos.py              # newer photos for the globe
 .\.venv\Scripts\python.exe scripts\download_headlines.py --project YOUR_PROJECT_ID   # size check only
 .\.venv\Scripts\python.exe -m streamlit run src\semiconductor_shock_monitor\label_page.py   # label headlines
 .\.venv\Scripts\python.exe scripts\find_events.py                    # build the event list

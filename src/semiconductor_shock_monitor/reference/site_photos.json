@@ -1,0 +1,458 @@
+{
+ "TSMC: Fab 12 and headquarters, Hsinchu": {
+  "before": {
+   "date": "02 Oct 2020",
+   "cloud": 1,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/120.99321,24.75203,121.03279,24.78797/480x480.png?collection=sentinel-2-l2a&item=S2B_MSIL2A_20201002T022549_R046_T51RTH_20201005T012914&assets=visual"
+  },
+  "after": {
+   "date": "15 Dec 2026",
+   "cloud": 0,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/120.99321,24.75203,121.03279,24.78797/480x480.png?collection=sentinel-2-l2a&item=S2C_MSIL2A_20261215T023111_R046_T51RTH_20261215T054629&assets=visual"
+  }
+ },
+ "TSMC: Fab 15, Taichung": {
+  "before": {
+   "date": "01 Dec 2020",
+   "cloud": 2,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/120.59830,24.19403,120.63770,24.22997/480x480.png?collection=sentinel-2-l2a&item=S2B_MSIL2A_20201201T023049_R046_T51QTG_20210105T193806&assets=visual"
+  },
+  "after": {
+   "date": "05 Dec 2026",
+   "cloud": 0,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/120.59830,24.19403,120.63770,24.22997/480x480.png?collection=sentinel-2-l2a&item=S2C_MSIL2A_20261205T023101_R046_T51QTG_20261205T054828&assets=visual"
+  }
+ },
+ "TSMC: Fab 18, Tainan": {
+  "before": {
+   "date": "01 Dec 2020",
+   "cloud": 5,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/120.24147,23.09803,120.28053,23.13397/480x480.png?collection=sentinel-2-l2a&item=S2B_MSIL2A_20201201T023049_R046_T51QTF_20201204T093015&assets=visual"
+  },
+  "after": {
+   "date": "05 Dec 2026",
+   "cloud": 0,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/120.24147,23.09803,120.28053,23.13397/480x480.png?collection=sentinel-2-l2a&item=S2C_MSIL2A_20261205T023101_R046_T51QTF_20261205T054828&assets=visual"
+  }
+ },
+ "TSMC: Arizona campus, Phoenix": {
+  "before": {
+   "date": "18 Dec 2020",
+   "cloud": 0,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-112.17961,33.75703,-112.13639,33.79297/480x480.png?collection=sentinel-2-l2a&item=S2A_MSIL2A_20201218T181751_R084_T12SUC_20201219T145014&assets=visual"
+  },
+  "after": {
+   "date": "27 Dec 2026",
+   "cloud": 0,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-112.17961,33.75703,-112.13639,33.79297/480x480.png?collection=sentinel-2-l2a&item=S2C_MSIL2A_20261227T181751_R084_T12SUC_20261227T211320&assets=visual"
+  }
+ },
+ "TSMC: Kumamoto plant (JASM), Kikuyo": {
+  "before": {
+   "date": "18 Oct 2020",
+   "cloud": 3,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/130.82161,32.86803,130.86439,32.90397/480x480.png?collection=sentinel-2-l2a&item=S2A_MSIL2A_20201018T015701_R060_T52SFB_20201020T121945&assets=visual"
+  },
+  "after": {
+   "date": "11 Nov 2026",
+   "cloud": 0,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/130.82161,32.86803,130.86439,32.90397/480x480.png?collection=sentinel-2-l2a&item=S2B_MSIL2A_20261111T015919_R060_T52SFB_20261111T040342&assets=visual"
+  }
+ },
+ "Intel: Ocotillo campus, Chandler": {
+  "before": {
+   "date": "25 Dec 2020",
+   "cloud": 4,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.90648,33.22303,-111.86352,33.25897/480x480.png?collection=sentinel-2-l2a&item=S2A_MSIL2A_20201225T180751_R041_T12SVB_20201226T121335&assets=visual"
+  },
+  "after": {
+   "date": "27 Dec 2026",
+   "cloud": 0,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-111.90648,33.22303,-111.86352,33.25897/480x480.png?collection=sentinel-2-l2a&item=S2C_MSIL2A_20261227T181751_R084_T12SVB_20261227T211320&assets=visual"
+  }
+ },
+ "Intel: Ronler Acres campus, Hillsboro": {
+  "before": {
+   "date": "04 Sep 2020",
+   "cloud": 6,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-122.94365,45.52703,-122.89235,45.56297/480x480.png?collection=sentinel-2-l2a&item=S2A_MSIL2A_20200904T185921_R013_T10TER_20200908T004507&assets=visual"
+  },
+  "after": {
+   "date": "21 Oct 2026",
+   "cloud": 0,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-122.94365,45.52703,-122.89235,45.56297/480x480.png?collection=sentinel-2-l2a&item=S2B_MSIL2A_20261021T191429_R056_T10TER_20261021T211203&assets=visual"
+  }
+ },
+ "Intel: Leixlip campus, Leixlip": {
+  "before": {
+   "date": "06 Nov 2020",
+   "cloud": 3,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-6.55111,53.35603,-6.49089,53.39197/480x480.png?collection=sentinel-2-l2a&item=S2B_MSIL2A_20201106T114349_R123_T29UPV_20201107T140644&assets=visual"
+  },
+  "after": {
+   "date": "20 Dec 2026",
+   "cloud": 0,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-6.55111,53.35603,-6.49089,53.39197/480x480.png?collection=sentinel-2-l2a&item=S2C_MSIL2A_20261220T114511_R123_T29UPV_20261220T133558&assets=visual"
+  }
+ },
+ "Micron: Headquarters and research fab, Boise": {
+  "before": {
+   "date": "12 Dec 2020",
+   "cloud": 3,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-116.16878,43.50903,-116.11922,43.54497/480x480.png?collection=sentinel-2-l2a&item=S2B_MSIL2A_20201212T184759_R070_T11TNJ_20201213T152537&assets=visual"
+  },
+  "after": {
+   "date": "16 Dec 2026",
+   "cloud": 0,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-116.16878,43.50903,-116.11922,43.54497/480x480.png?collection=sentinel-2-l2a&item=S2C_MSIL2A_20261216T184801_R070_T11TNJ_20261216T213317&assets=visual"
+  }
+ },
+ "Micron: Hiroshima plant, Higashihiroshima": {
+  "before": {
+   "date": "04 Nov 2020",
+   "cloud": 4,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/132.66123,34.36903,132.70477,34.40497/480x480.png?collection=sentinel-2-l2a&item=S2A_MSIL2A_20201104T014841_R017_T53SKU_20201106T190634&assets=visual"
+  },
+  "after": {
+   "date": "11 Nov 2026",
+   "cloud": 0,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/132.66123,34.36903,132.70477,34.40497/480x480.png?collection=sentinel-2-l2a&item=S2B_MSIL2A_20261111T015919_R060_T53SKU_20261111T040342&assets=visual"
+  }
+ },
+ "Micron: Singapore plants, Singapore": {
+  "before": {
+   "date": "31 Mar 2020",
+   "cloud": 4,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/103.77503,1.43603,103.81097,1.47197/480x480.png?collection=sentinel-2-l2a&item=S2B_MSIL2A_20200331T031539_R118_T48NUG_20201022T183552&assets=visual"
+  },
+  "after": {
+   "date": "22 Aug 2026",
+   "cloud": 9,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/103.77503,1.43603,103.81097,1.47197/480x480.png?collection=sentinel-2-l2a&item=S2C_MSIL2A_20260822T031541_R118_T48NUG_20260822T082210&assets=visual"
+  }
+ },
+ "Samsung: Pyeongtaek campus, Pyeongtaek": {
+  "before": {
+   "date": "25 Aug 2020",
+   "cloud": 0,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/127.03749,37.01803,127.08251,37.05397/480x480.png?collection=sentinel-2-l2a&item=S2A_MSIL2A_20200825T021611_R003_T52SCG_20200827T200025&assets=visual"
+  },
+  "after": {
+   "date": "08 Sep 2026",
+   "cloud": 1,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/127.03749,37.01803,127.08251,37.05397/480x480.png?collection=sentinel-2-l2a&item=S2B_MSIL2A_20260908T021529_R003_T52SCG_20260908T042509&assets=visual"
+  }
+ },
+ "SK Hynix: Icheon campus, Icheon": {
+  "before": {
+   "date": "08 Nov 2020",
+   "cloud": 4,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/127.45943,37.23203,127.50457,37.26797/480x480.png?collection=sentinel-2-l2a&item=S2B_MSIL2A_20201108T021859_R003_T52SCG_20201110T034108&assets=visual"
+  },
+  "after": {
+   "date": "22 Nov 2026",
+   "cloud": 1,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/127.45943,37.23203,127.50457,37.26797/480x480.png?collection=sentinel-2-l2a&item=S2C_MSIL2A_20261122T022011_R003_T52SCG_20261122T053906&assets=visual"
+  }
+ },
+ "SMIC: Headquarters and fabs, Shanghai": {
+  "before": {
+   "date": "16 Dec 2020",
+   "cloud": 5,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/121.58099,31.19903,121.62301,31.23497/480x480.png?collection=sentinel-2-l2a&item=S2A_MSIL2A_20201216T023111_R046_T51RUQ_20201216T190032&assets=visual"
+  },
+  "after": {
+   "date": "28 Dec 2026",
+   "cloud": 2,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/121.58099,31.19903,121.62301,31.23497/480x480.png?collection=sentinel-2-l2a&item=S2C_MSIL2A_20261228T024121_R089_T51RUQ_20261228T054142&assets=visual"
+  }
+ },
+ "ASML: Headquarters and factory, Veldhoven": {
+  "before": {
+   "date": "18 Dec 2020",
+   "cloud": 2,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/5.38520,51.38503,5.44280,51.42097/480x480.png?collection=sentinel-2-l2a&item=S2B_MSIL2A_20201218T104349_R008_T31UFT_20201219T134858&assets=visual"
+  },
+  "after": {
+   "date": "27 Dec 2026",
+   "cloud": 0,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/5.38520,51.38503,5.44280,51.42097/480x480.png?collection=sentinel-2-l2a&item=S2A_MSIL2A_20261227T105351_R051_T31UFT_20261227T154345&assets=visual"
+  }
+ },
+ "Applied Materials: Headquarters, Santa Clara": {
+  "before": {
+   "date": "16 Oct 2020",
+   "cloud": 4,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.98061,37.35503,-121.93539,37.39097/480x480.png?collection=sentinel-2-l2a&item=S2B_MSIL2A_20201016T185359_R113_T10SEG_20201027T134050&assets=visual"
+  },
+  "after": {
+   "date": "19 Dec 2026",
+   "cloud": 4,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.98061,37.35503,-121.93539,37.39097/480x480.png?collection=sentinel-2-l2a&item=S2C_MSIL2A_20261219T185811_R113_T10SEG_20261219T214251&assets=visual"
+  }
+ },
+ "Lam Research: Headquarters, Fremont": {
+  "before": {
+   "date": "20 Dec 2020",
+   "cloud": 8,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.97964,37.47103,-121.93436,37.50697/480x480.png?collection=sentinel-2-l2a&item=S2A_MSIL2A_20201220T185811_R113_T10SEG_20201221T052802&assets=visual"
+  },
+  "after": {
+   "date": "21 Dec 2026",
+   "cloud": 4,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.97964,37.47103,-121.93436,37.50697/480x480.png?collection=sentinel-2-l2a&item=S2A_MSIL2A_20261221T185811_R113_T10SEG_20261221T214301&assets=visual"
+  }
+ },
+ "NVIDIA: Headquarters, Santa Clara": {
+  "before": {
+   "date": "16 Oct 2020",
+   "cloud": 4,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.98561,37.35303,-121.94039,37.38897/480x480.png?collection=sentinel-2-l2a&item=S2B_MSIL2A_20201016T185359_R113_T10SEG_20201027T134050&assets=visual"
+  },
+  "after": {
+   "date": "19 Dec 2026",
+   "cloud": 4,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.98561,37.35303,-121.94039,37.38897/480x480.png?collection=sentinel-2-l2a&item=S2C_MSIL2A_20261219T185811_R113_T10SEG_20261219T214251&assets=visual"
+  }
+ },
+ "AMD: Headquarters, Santa Clara": {
+  "before": {
+   "date": "16 Oct 2020",
+   "cloud": 5,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.99261,37.36503,-121.94739,37.40097/480x480.png?collection=sentinel-2-l2a&item=S2B_MSIL2A_20201016T185359_R113_T10SEG_20201027T134050&assets=visual"
+  },
+  "after": {
+   "date": "14 Dec 2026",
+   "cloud": 0,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-121.99261,37.36503,-121.94739,37.40097/480x480.png?collection=sentinel-2-l2a&item=S2B_MSIL2A_20261214T185809_R113_T10SEG_20261214T205036&assets=visual"
+  }
+ },
+ "TSMC: Fab 16, Nanjing": {
+  "before": {
+   "date": "22 Dec 2020",
+   "cloud": 3,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/118.51282,31.95803,118.55518,31.99397/480x480.png?collection=sentinel-2-l2a&item=S2A_MSIL2A_20201222T025131_R132_T50SPA_20201223T034810&assets=visual"
+  },
+  "after": {
+   "date": "26 Dec 2026",
+   "cloud": 3,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/118.51282,31.95803,118.55518,31.99397/480x480.png?collection=sentinel-2-l2a&item=S2B_MSIL2A_20261226T025129_R132_T50SPA_20261226T042801&assets=visual"
+  }
+ },
+ "TSMC: TSMC Washington, Camas": {
+  "before": {
+   "date": "07 Sep 2020",
+   "cloud": 3,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-122.48169,45.60203,-122.43031,45.63797/480x480.png?collection=sentinel-2-l2a&item=S2A_MSIL2A_20200907T190931_R056_T10TER_20200911T172023&assets=visual"
+  },
+  "after": {
+   "date": "08 Sep 2026",
+   "cloud": 1,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-122.48169,45.60203,-122.43031,45.63797/480x480.png?collection=sentinel-2-l2a&item=S2B_MSIL2A_20260908T185919_R013_T10TER_20260908T225123&assets=visual"
+  }
+ },
+ "Intel: Kiryat Gat plant, Kiryat Gat": {
+  "before": {
+   "date": "11 Dec 2020",
+   "cloud": 0,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/34.76891,31.57703,34.81109,31.61297/480x480.png?collection=sentinel-2-l2a&item=S2A_MSIL2A_20201211T082331_R121_T36SXA_20201211T221144&assets=visual"
+  },
+  "after": {
+   "date": "25 Dec 2026",
+   "cloud": 0,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/34.76891,31.57703,34.81109,31.61297/480x480.png?collection=sentinel-2-l2a&item=S2B_MSIL2A_20261225T082259_R121_T36SXA_20261225T122028&assets=visual"
+  }
+ },
+ "Micron: Taichung plant, Taichung": {
+  "before": {
+   "date": "01 Dec 2020",
+   "cloud": 3,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/120.70728,24.29903,120.74672,24.33497/480x480.png?collection=sentinel-2-l2a&item=S2B_MSIL2A_20201201T023049_R046_T51QTG_20210105T193806&assets=visual"
+  },
+  "after": {
+   "date": "05 Dec 2026",
+   "cloud": 0,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/120.70728,24.29903,120.74672,24.33497/480x480.png?collection=sentinel-2-l2a&item=S2C_MSIL2A_20261205T023101_R046_T51QTG_20261205T054828&assets=visual"
+  }
+ },
+ "Micron: Manassas plant, Manassas": {
+  "before": {
+   "date": "06 Nov 2020",
+   "cloud": 4,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-77.52804,38.73003,-77.48196,38.76597/480x480.png?collection=sentinel-2-l2a&item=S2A_MSIL2A_20201106T155451_R054_T18STH_20201107T120059&assets=visual"
+  },
+  "after": {
+   "date": "18 Dec 2026",
+   "cloud": 0,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-77.52804,38.73003,-77.48196,38.76597/480x480.png?collection=sentinel-2-l2a&item=S2C_MSIL2A_20261218T160701_R097_T18STH_20261218T194400&assets=visual"
+  }
+ },
+ "Samsung: Hwaseong campus, Hwaseong": {
+  "before": {
+   "date": "19 Oct 2020",
+   "cloud": 7,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/127.04344,37.20103,127.08856,37.23697/480x480.png?collection=sentinel-2-l2a&item=S2B_MSIL2A_20201019T021719_R003_T52SCG_20201021T043012&assets=visual"
+  },
+  "after": {
+   "date": "27 Dec 2026",
+   "cloud": 0,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/127.04344,37.20103,127.08856,37.23697/480x480.png?collection=sentinel-2-l2a&item=S2B_MSIL2A_20261227T022119_R003_T52SCG_20261227T042811&assets=visual"
+  }
+ },
+ "Samsung: Austin plant, Austin": {
+  "before": {
+   "date": "22 Dec 2020",
+   "cloud": 0,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-97.65882,30.35703,-97.61718,30.39297/480x480.png?collection=sentinel-2-l2a&item=S2B_MSIL2A_20201222T170719_R069_T14RPU_20210104T084437&assets=visual"
+  },
+  "after": {
+   "date": "24 Dec 2026",
+   "cloud": 0,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-97.65882,30.35703,-97.61718,30.39297/480x480.png?collection=sentinel-2-l2a&item=S2B_MSIL2A_20261224T171729_R112_T14RPU_20261224T192632&assets=visual"
+  }
+ },
+ "Samsung: Xi'an plant, Xi'an": {
+  "before": {
+   "date": "09 Nov 2020",
+   "cloud": 1,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/108.77430,34.08903,108.81770,34.12497/480x480.png?collection=sentinel-2-l2a&item=S2B_MSIL2A_20201109T032949_R018_T49SBT_20201111T000829&assets=visual"
+  },
+  "after": {
+   "date": "25 Dec 2026",
+   "cloud": 0,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/108.77430,34.08903,108.81770,34.12497/480x480.png?collection=sentinel-2-l2a&item=S2A_MSIL2A_20261225T033141_R018_T49SBT_20261225T070655&assets=visual"
+  }
+ },
+ "SK Hynix: Wuxi plant, Wuxi": {
+  "before": {
+   "date": "05 Oct 2020",
+   "cloud": 5,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/120.36892,31.52603,120.41108,31.56197/480x480.png?collection=sentinel-2-l2a&item=S2B_MSIL2A_20201005T023549_R089_T51STR_20201007T200959&assets=visual"
+  },
+  "after": {
+   "date": "28 Dec 2026",
+   "cloud": 4,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/120.36892,31.52603,120.41108,31.56197/480x480.png?collection=sentinel-2-l2a&item=S2C_MSIL2A_20261228T024121_R089_T51STR_20261228T054142&assets=visual"
+  }
+ },
+ "Kioxia: Yokkaichi plant, Yokkaichi": {
+  "before": {
+   "date": "01 Nov 2020",
+   "cloud": 3,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/136.59006,35.00203,136.63394,35.03797/480x480.png?collection=sentinel-2-l2a&item=S2A_MSIL2A_20201101T013821_R117_T53SPU_20201103T231523&assets=visual"
+  },
+  "after": {
+   "date": "22 Dec 2026",
+   "cloud": 0,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/136.59006,35.00203,136.63394,35.03797/480x480.png?collection=sentinel-2-l2a&item=S2A_MSIL2A_20261222T014101_R117_T53SPU_20261222T050133&assets=visual"
+  }
+ },
+ "Rapidus: Chitose plant (listed as under construction), Chitose": {
+  "before": {
+   "date": "05 Aug 2020",
+   "cloud": 2,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/141.68252,42.76903,141.73148,42.80497/480x480.png?collection=sentinel-2-l2a&item=S2B_MSIL2A_20200805T012659_R074_T54TWN_20200815T031028&assets=visual"
+  },
+  "after": {
+   "date": "08 Sep 2026",
+   "cloud": 1,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/141.68252,42.76903,141.73148,42.80497/480x480.png?collection=sentinel-2-l2a&item=S2C_MSIL2A_20260908T012651_R074_T54TWN_20260908T053808&assets=visual"
+  }
+ },
+ "GlobalFoundries: Fab 1, Dresden": {
+  "before": {
+   "date": "21 Aug 2020",
+   "cloud": 0,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/13.68837,51.10803,13.74563,51.14397/480x480.png?collection=sentinel-2-l2a&item=S2B_MSIL2A_20200821T100559_R022_T33UVS_20200822T221302&assets=visual"
+  },
+  "after": {
+   "date": "27 Aug 2026",
+   "cloud": 0,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/13.68837,51.10803,13.74563,51.14397/480x480.png?collection=sentinel-2-l2a&item=S2A_MSIL2A_20260827T100701_R022_T33UVS_20260827T183715&assets=visual"
+  }
+ },
+ "Infineon: Dresden plant, Dresden": {
+  "before": {
+   "date": "21 Aug 2020",
+   "cloud": 0,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/13.74739,51.08603,13.80461,51.12197/480x480.png?collection=sentinel-2-l2a&item=S2B_MSIL2A_20200821T100559_R022_T33UVS_20200822T221302&assets=visual"
+  },
+  "after": {
+   "date": "27 Aug 2026",
+   "cloud": 0,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/13.74739,51.08603,13.80461,51.12197/480x480.png?collection=sentinel-2-l2a&item=S2A_MSIL2A_20260827T100701_R022_T33UVS_20260827T183715&assets=visual"
+  }
+ },
+ "Infineon: Villach plant, Villach": {
+  "before": {
+   "date": "05 Sep 2020",
+   "cloud": 1,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/13.83185,46.57803,13.88415,46.61397/480x480.png?collection=sentinel-2-l2a&item=S2A_MSIL2A_20200905T101031_R022_T33TVM_20200908T034152&assets=visual"
+  },
+  "after": {
+   "date": "06 Sep 2026",
+   "cloud": 0,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/13.83185,46.57803,13.88415,46.61397/480x480.png?collection=sentinel-2-l2a&item=S2A_MSIL2A_20260906T101041_R022_T33TVM_20260906T170309&assets=visual"
+  }
+ },
+ "STMicroelectronics: Crolles plant, Crolles": {
+  "before": {
+   "date": "18 Nov 2020",
+   "cloud": 5,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/5.85547,45.25103,5.90653,45.28697/480x480.png?collection=sentinel-2-l2a&item=S2B_MSIL2A_20201118T104329_R008_T31TGL_20201119T221918&assets=visual"
+  },
+  "after": {
+   "date": "02 Dec 2026",
+   "cloud": 0,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/5.85547,45.25103,5.90653,45.28697/480x480.png?collection=sentinel-2-l2a&item=S2C_MSIL2A_20261202T104421_R008_T31TGL_20261202T122004&assets=visual"
+  }
+ },
+ "NXP: Nijmegen plant, Nijmegen": {
+  "before": {
+   "date": "18 Nov 2020",
+   "cloud": 4,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/5.79093,51.80603,5.84907,51.84197/480x480.png?collection=sentinel-2-l2a&item=S2B_MSIL2A_20201118T104329_R008_T31UFT_20201119T221653&assets=visual"
+  },
+  "after": {
+   "date": "25 Nov 2026",
+   "cloud": 2,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/5.79093,51.80603,5.84907,51.84197/480x480.png?collection=sentinel-2-l2a&item=S2C_MSIL2A_20261125T105401_R051_T31UFT_20261125T123101&assets=visual"
+  }
+ },
+ "Texas Instruments: Sherman plant, Sherman": {
+  "before": {
+   "date": "25 Dec 2020",
+   "cloud": 1,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-96.62956,33.54703,-96.58644,33.58297/480x480.png?collection=sentinel-2-l2a&item=S2B_MSIL2A_20201225T171729_R112_T14SQC_20201226T123930&assets=visual"
+  },
+  "after": {
+   "date": "26 Dec 2026",
+   "cloud": 0,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-96.62956,33.54703,-96.58644,33.58297/480x480.png?collection=sentinel-2-l2a&item=S2C_MSIL2A_20261226T170731_R069_T14SQC_20261226T203845&assets=visual"
+  }
+ },
+ "Tokyo Electron: Yamanashi site, Nirasaki": {
+  "before": {
+   "date": "21 Dec 2020",
+   "cloud": 3,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/138.41287,35.70603,138.45713,35.74197/480x480.png?collection=sentinel-2-l2a&item=S2A_MSIL2A_20201221T014101_R117_T54STE_20201221T151413&assets=visual"
+  },
+  "after": {
+   "date": "22 Dec 2026",
+   "cloud": 0,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/138.41287,35.70603,138.45713,35.74197/480x480.png?collection=sentinel-2-l2a&item=S2A_MSIL2A_20261222T014101_R117_T54STE_20261222T050133&assets=visual"
+  }
+ },
+ "Zeiss SMT: Headquarters, Oberkochen": {
+  "before": {
+   "date": "13 Sep 2020",
+   "cloud": 0,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/10.07674,48.74603,10.13126,48.78197/480x480.png?collection=sentinel-2-l2a&item=S2B_MSIL2A_20200913T101629_R065_T32UNV_20201027T093511&assets=visual"
+  },
+  "after": {
+   "date": "27 Oct 2026",
+   "cloud": 0,
+   "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/10.07674,48.74603,10.13126,48.78197/480x480.png?collection=sentinel-2-l2a&item=S2C_MSIL2A_20261027T102121_R065_T32UNV_20261027T153610&assets=visual"
+  }
+ }
+}

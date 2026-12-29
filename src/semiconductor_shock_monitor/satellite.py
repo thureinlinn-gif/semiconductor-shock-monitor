@@ -33,6 +33,7 @@ class SatelliteImage:
     taken_on: date
     cloud_percent: float
     png: bytes
+    photo_id: str = ""
 
 
 def box_around(latitude: float, longitude: float, width_km: float = 4) -> Box:
@@ -75,12 +76,16 @@ def cloud_percent(classes: list[int]) -> float:
     return 100 * sum(value in CLOUD_CLASSES for value in classes) / len(classes)
 
 
+def crop_url(photo_id: str, box: Box, pixels: int, **options: str) -> str:
+    """Return the web address of one square cut-out of a photo."""
+    place = ",".join(f"{edge:.5f}" for edge in box)
+    query = urlencode({"collection": COLLECTION, "item": photo_id, **options})
+    return f"{IMAGE_URL}/{place}/{pixels}x{pixels}.png?{query}"
+
+
 def download_crop(photo: dict, box: Box, pixels: int, **options: str) -> bytes:
     """Download one square cut-out of a photo as a PNG."""
-    place = ",".join(f"{edge:.5f}" for edge in box)
-    query = urlencode({"collection": COLLECTION, "item": photo["id"], **options})
-    url = f"{IMAGE_URL}/{place}/{pixels}x{pixels}.png?{query}"
-    with urlopen(url, timeout=30) as response:
+    with urlopen(crop_url(photo["id"], box, pixels, **options), timeout=30) as response:
         return response.read()
 
 
@@ -156,4 +161,5 @@ def find_latest_image(
         taken_on=date.fromisoformat(best["properties"]["datetime"][:10]),
         cloud_percent=best_cloud,
         png=download_crop(best, box, 800, assets="visual"),
+        photo_id=best["id"],
     )

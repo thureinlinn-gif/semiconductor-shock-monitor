@@ -10,7 +10,7 @@ import streamlit as st
 from semiconductor_shock_monitor.chip_sites import ROLES, load_chip_sites
 from semiconductor_shock_monitor.globe import globe_page
 from semiconductor_shock_monitor.labelling import EVENT_TYPES
-from semiconductor_shock_monitor.results import show_results
+from semiconductor_shock_monitor.results import show_results, show_summary
 from semiconductor_shock_monitor.satellite import (
     SatelliteImage,
     before_and_after,
@@ -126,15 +126,20 @@ def show_news_timeline(theme: str) -> None:
     )
     shown = events[["day", "top_headline", "times_usual", "sites"]].assign(
         day=events["day"].dt.date, times_usual=events["times_usual"].round(1)
-    )
-    st.dataframe(shown, hide_index=True)
+    ).sort_values("day", ascending=False)
+    names = {"day": "Trading day", "top_headline": "Most copied headline",
+             "times_usual": "Times the usual level", "sites": "News sites"}
+    with st.expander(f"See all {len(shown)} events as a table"):
+        st.dataframe(shown.rename(columns=names), hide_index=True)
 
 
 def main() -> None:
     """Draw the page."""
-    st.set_page_config(page_title="Chip supply-chain map", layout="wide")
-    st.title("Chip supply-chain globe")
-    st.write("Drag to spin, scroll to zoom, and click a dot to see what is there.")
+    st.set_page_config(page_title="Chip Shock Monitor", layout="wide")
+    st.title("Semiconductor Supply-Chain Shock Monitor")
+    show_summary(OUTPUTS_FOLDER)
+    st.header("Chip supply-chain globe")
+    st.write("Drag to spin and scroll to zoom. Click a dot to compare a 2020 satellite photo with a recent one.")
 
     theme = "dark" if st.context.theme.type == "dark" else "light"
     sites = load_chip_sites()
@@ -144,12 +149,13 @@ def main() -> None:
     # The globe is always dark, so it always uses the dark colours.
     st.iframe(globe_page(sites, events, ROLE_COLOURS["dark"], PERIOD), height=640)
     st.caption(
-        "Hand-made selection with approximate locations, not every chip plant in the world. "
+        "Photos are recent, not live, and play no part in the study. Hand-made selection with approximate locations, not every chip plant in the world. "
         "Most locations were checked against OpenStreetMap. The news list is from the study period "
         "and is not live. Only military tension news has a place on the globe, because our "
         "headlines do not say where other news happened."
     )
-    st.dataframe(sites, hide_index=True)
+    with st.expander(f"See all {len(sites)} chip sites as a table"):
+        st.dataframe(sites.rename(columns=str.capitalize), hide_index=True)
     show_results(OUTPUTS_FOLDER, list(ROLE_COLOURS[theme].values())[:2])
     show_satellite_images(sites)
     show_news_timeline(theme)

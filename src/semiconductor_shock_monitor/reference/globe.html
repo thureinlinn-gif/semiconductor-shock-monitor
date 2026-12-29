@@ -28,7 +28,15 @@
   .maplibregl-popup-content b { display: block; margin-bottom: 3px; }
   .maplibregl-popup-close-button { color: #e8eaed; font-size: 18px; }
   .maplibregl-popup-tip { display: none; }
-  @media (max-width: 720px) { body { flex-direction: column; } #panel { width: 100%; height: 42%; border: 0; } }
+  .compare { position: relative; width: 240px; height: 240px; margin: 8px 0 4px; border-radius: 4px; overflow: hidden; background: #1d2127; }
+  .compare img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .compare .line { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: #fff; }
+  .compare .date { position: absolute; top: 6px; background: #14171bcc; border-radius: 3px; padding: 1px 5px; font-size: 11px; }
+  .compare .wait { position: absolute; inset: 45% 8px auto; text-align: center; font-size: 12px; }
+  .compare input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: none; }
+  .compare:focus-within { outline: 2px solid #e8eaed; }
+  .small { color: #a9b0b8; font-size: 11px; max-width: 240px; }
+  @media (max-width: 720px) { body { flex-direction: column; } #panel { width: 100%; height: 42%; border: 0; } .compare { height: 130px; } .compare img { object-fit: cover; } }
 </style>
 </head>
 <body>
@@ -84,11 +92,53 @@ try {
   new ResizeObserver(() => requestAnimationFrame(() => map.resize())).observe(document.getElementById("map"));
   map.addControl(new maplibregl.NavigationControl(), "top-right");
   map.addControl(new maplibregl.ScaleControl(), "bottom-right");
-  const popup = (place, title, lines) => {
+  // Two photos on top of each other. Dragging uncovers more of the older one.
+  const compare = (photos, box) => {
+    const frame = make("div", "", box);
+    frame.className = "compare";
+    const wait = make("div", "Loading photos…", frame);
+    wait.className = "wait";
+    const pictures = ["after", "before"].map(when => {
+      const picture = document.createElement("img");
+      picture.alt = `Satellite photo from ${photos[when].date}`;
+      return picture;
+    });
+    const line = document.createElement("div");
+    line.className = "line";
+    const dates = ["before", "after"].map((when, i) => {
+      const label = make("div", photos[when].date, null);
+      label.className = "date";
+      label.style[i ? "right" : "left"] = "6px";
+      return label;
+    });
+    const slider = document.createElement("input");
+    Object.assign(slider, { type: "range", min: 0, max: 100, value: 50 });
+    slider.setAttribute("aria-label", "Slide between the before and after photos");
+    const move = () => {
+      pictures[1].style.clipPath = `inset(0 ${100 - slider.value}% 0 0)`;
+      line.style.left = `${slider.value}%`;
+      dates[0].hidden = slider.value < 30;
+      dates[1].hidden = slider.value > 70;
+    };
+    slider.oninput = move;
+    move();
+    Promise.all(pictures.map((picture, i) => new Promise((loaded, failed) => {
+      picture.onload = loaded;
+      picture.onerror = failed;
+      picture.src = photos[i ? "before" : "after"].url;
+    }))).then(() => wait.replaceWith(...pictures, line, ...dates, slider))
+      .catch(() => { wait.textContent = "The free photo service did not answer. Please try again later."; });
+    const cloudy = Math.max(photos.before.cloud, photos.after.cloud) > 20 ? " Partly cloudy." : "";
+    make("div", `Drag across the photo. About 4 km wide, not live.${cloudy} Contains modified Copernicus Sentinel data ${photos.before.date.slice(-4)}, ${photos.after.date.slice(-4)}.`, box).className = "small";
+  };
+  let opened;
+  const popup = (place, title, lines, photos) => {
+    if (opened) opened.remove();
     const box = document.createElement("div");
     make("b", title, box);
     for (const line of lines) make("div", line, box);
-    new maplibregl.Popup({ maxWidth: "260px" }).setLngLat(place).setDOMContent(box).addTo(map);
+    if (photos) compare(photos, box);
+    opened = new maplibregl.Popup({ maxWidth: "280px", ...(photos && { anchor: "bottom", offset: 10 }) }).setLngLat(place).setDOMContent(box).addTo(map);
   };
   const strait = [119.5, 24.3];
   goToStrait = () => {
@@ -102,7 +152,7 @@ try {
     map.addLayer({ id: "strait", type: "circle", source: "strait", paint: {
       "circle-radius": 20, "circle-color": "#ffcf4d", "circle-opacity": .18, "circle-stroke-color": "#ffcf4d", "circle-stroke-width": 1.5 } });
     map.addSource("sites", { type: "geojson", data: { type: "FeatureCollection",
-      features: DATA.sites.map(s => point([s.longitude, s.latitude], s)) } });
+      features: DATA.sites.map((s, i) => point([s.longitude, s.latitude], { ...s, number: i })) } });
     const colour = ["match", ["get", "role"], ...Object.entries(DATA.colours).flat(), "#fff"];
     map.addLayer({ id: "sites", type: "circle", source: "sites", paint: {
       "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 5, 6, 9], "circle-color": colour,
@@ -116,8 +166,12 @@ try {
       if (!hit) return;
       if (hit.layer.id === "strait") return goToStrait();
       const s = hit.properties;
-      popup(hit.geometry.coordinates, `${s.company}: ${s.site}`, [`${s.city}, ${s.country}`, s.role,
-        s.ticker === "Not in study" ? "Not one of the eight study stocks" : `Study stock: ${s.ticker}`]);
+      const photos = DATA.photos[s.number];
+      // Move the dot towards the bottom, so the photos fit above it.
+      if (photos) map.easeTo({ center: [s.longitude, s.latitude], zoom: Math.max(map.getZoom(), 4),
+        offset: [0, map.getContainer().clientHeight * .36] });
+      popup([s.longitude, s.latitude], `${s.company}: ${s.site}`, [`${s.city}, ${s.country}`, s.role,
+        s.ticker === "Not in study" ? "Not one of the eight study stocks" : `Study stock: ${s.ticker}`], photos);
     });
     for (const layer of ["sites", "strait"]) {
       map.on("mouseenter", layer, () => { map.getCanvas().style.cursor = "pointer"; });
