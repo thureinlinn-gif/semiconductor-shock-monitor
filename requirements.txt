@@ -1,0 +1,6 @@
+# Only what the online dashboard needs. To run the whole study, use requirements-lock.txt.
+altair==6.4.0
+numpy==2.4.6
+pandas==3.1.2
+pillow==13.0.0
+streamlit==1.69.0
