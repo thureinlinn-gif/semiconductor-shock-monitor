@@ -1,4 +1,4 @@
-"""Dashboard with the chip globe, satellite photos and news timeline. Run with: streamlit run src/semiconductor_shock_monitor/dashboard.py"""
+"""Dashboard with the chip globe, study results, satellite photos and news timeline. Run with: streamlit run src/semiconductor_shock_monitor/dashboard.py"""
 
 from datetime import date
 from pathlib import Path
@@ -10,6 +10,7 @@ import streamlit as st
 from semiconductor_shock_monitor.chip_sites import ROLES, load_chip_sites
 from semiconductor_shock_monitor.globe import globe_page
 from semiconductor_shock_monitor.labelling import EVENT_TYPES
+from semiconductor_shock_monitor.results import show_results
 from semiconductor_shock_monitor.satellite import (
     SatelliteImage,
     before_and_after,
@@ -22,6 +23,7 @@ FIRST_PHOTO_YEAR = 2018
 DEFAULT_BEFORE_YEAR = 2020
 
 OUTPUTS_FOLDER = Path(__file__).parents[2] / "outputs"
+PERIOD = "2020 to November 2026"
 
 # These three colours stay distinguishable for colour-blind readers.
 ROLE_COLOURS = {
@@ -75,6 +77,14 @@ def show_satellite_images(sites: pd.DataFrame) -> None:
     )
 
 
+def load_years(name: str) -> pd.DataFrame:
+    """Join the practice and test years of one kind of file."""
+    files = sorted(OUTPUTS_FOLDER.glob(f"{name}_20*.csv"))
+    if not files:
+        return pd.DataFrame()
+    return pd.concat([pd.read_csv(file, parse_dates=["day"]) for file in files], ignore_index=True)
+
+
 def with_breaks(days: pd.DataFrame) -> pd.DataFrame:
     """Add an empty row inside each long gap, so the line stops instead of bridging it."""
     after_gap = days[days["day"].diff() > pd.Timedelta(days=6)]
@@ -85,13 +95,10 @@ def with_breaks(days: pd.DataFrame) -> pd.DataFrame:
 def show_news_timeline(theme: str) -> None:
     """Show how much news of one type there was, with a dot on every event found."""
     st.header("When chip news spiked")
-    daily_file = OUTPUTS_FOLDER / "daily_news_2020_2022.csv"
-    events_file = OUTPUTS_FOLDER / "events_2020_2022.csv"
-    if not (daily_file.exists() and events_file.exists()):
+    daily, events = load_years("daily_news"), load_years("events")
+    if daily.empty or events.empty:
         st.info("Run scripts/find_events.py first.")
         return
-    daily = pd.read_csv(daily_file, parse_dates=["day"])
-    events = pd.read_csv(events_file, parse_dates=["day"])
     event_type = st.selectbox("Type of news", EVENT_TYPES, format_func=str.capitalize)
     daily = daily[daily["event_type"] == event_type].assign(level=lambda t: t["share"] * 10_000)
     events = events[events["event_type"] == event_type].merge(daily[["day", "level"]], on="day")
@@ -113,7 +120,7 @@ def show_news_timeline(theme: str) -> None:
     )
     st.altair_chart(line + dots)
     st.caption(
-        "2020 to 2022 only. An event is a day with at least 3 times the usual share of news, on at "
+        f"{PERIOD}. An event is a day with at least 3 times the usual share of news, on at "
         "least 10 sites. The line breaks where too much news data is missing. Some events are "
         "mistakes made by the keyword rules. This shows news, not stock reactions."
     )
@@ -131,14 +138,11 @@ def main() -> None:
 
     theme = "dark" if st.context.theme.type == "dark" else "light"
     sites = load_chip_sites()
-    events_file = OUTPUTS_FOLDER / "events_2020_2022.csv"
-    events = (
-        pd.read_csv(events_file, parse_dates=["day"])
-        if events_file.exists()
-        else pd.DataFrame(columns=["day", "event_type", "sites", "top_headline"])
-    )
+    events = load_years("events")
+    if events.empty:
+        events = pd.DataFrame(columns=["day", "event_type", "sites", "top_headline"])
     # The globe is always dark, so it always uses the dark colours.
-    st.iframe(globe_page(sites, events, ROLE_COLOURS["dark"], "2020 to 2022"), height=640)
+    st.iframe(globe_page(sites, events, ROLE_COLOURS["dark"], PERIOD), height=640)
     st.caption(
         "Hand-made selection with approximate locations, not every chip plant in the world. "
         "Most locations were checked against OpenStreetMap. The news list is from the study period "
@@ -146,6 +150,7 @@ def main() -> None:
         "headlines do not say where other news happened."
     )
     st.dataframe(sites, hide_index=True)
+    show_results(OUTPUTS_FOLDER, list(ROLE_COLOURS[theme].values())[:2])
     show_satellite_images(sites)
     show_news_timeline(theme)
 
