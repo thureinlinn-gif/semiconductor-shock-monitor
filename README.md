@@ -4,6 +4,8 @@ When geopolitical news hits the chip supply chain, do chip stocks move beyond th
 
 **Status: in progress. The rules were locked on 27 December 2026. Only practice results exist so far; the final test on 2023 to 2026 has not been run.** The rules are in [study-design.md](study-design.md).
 
+[![How it works](https://www.gitskins.com/api/badge/diagram?repo=thureinlinn-gif/semiconductor-shock-monitor)](https://www.gitskins.com/thureinlinn-gif/semiconductor-shock-monitor)
+
 ## Practice results, 2020 to 2022
 
 These come from the same years used to build the rules, so they are a rehearsal and not evidence. Each number is the average move of eight chip stocks beyond what the market explains, from the day before the event to the day after.
